@@ -317,7 +317,7 @@ function show(id, { push = true, style, seed = null, quiet = false } = {}) {
 }
 function langFromHash() {
   const h = location.hash.slice(1);
-  if (!h) return /^nl\b/i.test(navigator.language || '') ? 'nl' : 'en';
+  if (!h) return 'nl'; // Dutch is the default; English links keep working
   return h.startsWith('nl/') ? 'nl' : 'en';
 }
 const fromHash = (opts) => {
