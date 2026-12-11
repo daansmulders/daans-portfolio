@@ -190,7 +190,7 @@ const I18N = {
 };
 let lang = 'en', L = I18N.en, MONTHS = L.months;
 const cache = {};
-const loadSets = (l) => (cache[l] ||= fetch(I18N[l].file).then((r) => { if (!r.ok) throw r; return r.json(); }).catch((e) => { delete cache[l]; throw e; }));
+const loadSets = (l) => (cache[l] ||= fetch(I18N[l].file, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw r; return r.json(); }).catch((e) => { delete cache[l]; throw e; }));
 
 const $ = (id) => document.getElementById(id);
 const cv = $('c'), g = cv.getContext('2d');

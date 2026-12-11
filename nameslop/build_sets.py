@@ -4,7 +4,7 @@ Each entry: topic, month openers (5: Jan-Mar, Apr-Jun, Jul-Aug, Sep-Oct, Nov-Dec
 day words (32, day 32 is part of the joke), closing words (5: a-e, f-j, k-o, p-t, u-z).
 Run: python3 build_sets.py
 """
-import json, re, sys
+import unicodedata, json, re, sys
 from pathlib import Path
 
 S = lambda s: [w.strip() for w in s.split('|')]
@@ -12,6 +12,9 @@ SETS = []
 def T(topic, month, day, letter):
     SETS.append({'topic': topic, 'month': S(month), 'day': S(day), 'letter': S(letter)})
 
+T('name generator', 'The Ultimate|Your Official|Certified|Totally Real|Viral',
+  'goose|wizard|pirate|emo band|cryptid|sourdough|wrestler|witch|haunted doll|viking|rapper|cult leader|cowboy|villain|superhero|frog|ghost|possum|goblin|medieval peasant|pub|startup|racehorse|dragon|mermaid|robot|garden gnome|seagull|raccoon|sea shanty|evil twin|boat',
+  'Name Generator|Name-o-matic|Name Machine|Name Quiz|Namer 3000')
 T('agency name', 'The|Wandering|Microwaved|nighttime|Seamless',
   'vibe check|shrimp|backlog|oat milk|frictionless|goblin|parquet|hamster|paradox|lorem|cement|canopy|side quest|mulch|temple|pickle|bandwidth|dumpster|liminal|spaghetti|sentinel|wiggle|chrome|meatball|serendipity|silo|goose|nighttime|kaleidoscope|ripple|afterparty|sunburn',
   'collective|studio|agency|shrimp|assembly')
@@ -311,7 +314,14 @@ for s in SETS:
 
 
 # ================================================================ Nederlands: eigen onderwerpen, geen vertalingen
+T('French wine château', 'Château|Domaine|Clos|Maison|Cuvée',
+  'de la Baguette|du Fromage|Le Croissant|des Escargots|de Pamplemousse|du Brie|de la Grenouille|du Petit Pois|des Moules|du Camembert|de la Crêpe|du Béret|de la Pétanque|du Mime|des Oignons|de la Moutarde|du Pigeon|des Vélos|de la Vache|du Saucisson|de Monsieur Chat|de la Grève|du Lundi|du Parapluie|de la Brioche|du Cornichon|des Champignons|de la Mayonnaise|du Gâteau|des Poireaux|de la Ratatouille|du Tracteur',
+  'Grand Cru|Vieilles Vignes|Réserve|Supérieur|Premier Cru')
 SETS_EN, SETS = SETS, []
+
+T('naamgenerator', 'De Ultieme|Jouw Officiële|Gecertificeerde|Echte|Virale',
+  'kabouter|gans|tovenaar|piraten|snackbar|heksen|meeuwen|kroeg|worstelaars|rappers|spook|superhelden|schurken|katten|honden|polder|dorp|fiets|cocktail|kroket|frituursnack|start-up|vergadering|boot|duiven|ridder|draken|zeemeermin|robot|cowboy|wasberen|prinsessen',
+  'naamgenerator|naam-o-matic|namenmachine|naamquiz|namenfabriek')
 
 T('kattennaam', 'Meneer|Kleine|Dikke|Mevrouw|Professor',
   'kroket|frikandel|stroopwafel|poffertje|bitterbal|hagelslag|pindakaas|drop|kaasje|tompouce|oliebol|spruitje|knakworst|beschuit|muisje|appelflap|boterham|speculaas|pannenkoek|vla|kibbeling|patatje|sateetje|rookworst|eierkoek|zuurkool|hutspot|gevulde koek|krentenbol|mayo|komkommer|ontbijtkoek',
@@ -436,10 +446,13 @@ T('midlifecrisis', 'Plotselinge|Stille|Volle|Smaakvolle|Late',
 T('prentenboek', 'Het Kleine|De Brave|Het Boze|De Verdrietige|De Dappere',
   'konijntje|nijlpaard|egeltje|olifant|dino|beertje|muisje|vos|kikker|gansje|eendje|giraf|varkentje|aapje|zeehond|walrus|schildpad|kip|koe|uil|pinguïn|haas|mol|slak|draak|kabouter|dropveter|tractor|kraanwagen|vuilniswagen|tosti|regenwolk',
   'en de Grote Ruzie|Gaat Verhuizen|Wil Niet Slapen|Op Vakantie|Is Boos')
+T('Franse wijnchâteau', 'Château|Domaine|Clos|Maison|Cuvée',
+  'de la Baguette|du Fromage|Le Croissant|des Escargots|de Pamplemousse|du Brie|de la Grenouille|du Petit Pois|des Moules|du Camembert|de la Crêpe|du Béret|de la Pétanque|du Mime|des Oignons|de la Moutarde|du Pigeon|des Vélos|de la Vache|du Saucisson|de Monsieur Chat|de la Grève|du Lundi|du Parapluie|de la Brioche|du Cornichon|des Champignons|de la Mayonnaise|du Gâteau|des Poireaux|de la Ratatouille|du Tracteur',
+  'Grand Cru|Vieilles Vignes|Réserve|Supérieur|Premier Cru')
 SETS_NL = SETS
 
 
-def slug(t): return re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')
+def slug(t): return re.sub(r'[^a-z0-9]+', '-', unicodedata.normalize('NFKD', t).encode('ascii', 'ignore').decode().lower()).strip('-')
 
 def build(sets, name):
     bad, seen = [], set()
