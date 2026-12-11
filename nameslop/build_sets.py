@@ -617,6 +617,9 @@ T('yogastudio', 'Studio|Yoga|Zen|Flow|Soul',
 T('escaperoom', 'Ontsnap uit|De Zaak van|Het Raadsel van|Vlucht uit|Gevangen in',
   'de Kelder|het Spookhuis|de Belastingdienst|de Vergadering|het Woonwarenhuis|de Kantoortuin|de Tandarts|de Kringloop|de Schoonmoeder|de Sauna|het Gemeentehuis|de Snackbar|het Zwembad|de Bouwmarkt|de Wachtkamer|de Treinvertraging|het Kampeerterrein|de Kerk|de Zolder|het Fietsenhok|de Kerstmarkt|de Groepsapp|het Pannenkoekhuis|de Bibliotheek|het Verjaardagsfeest|de Sportkantine|de Supermarkt|de Kapper|het Doolhof|de Wasserette|de Kermis|de Vinexwijk',
   '(60 min)|— Expert|Junior|Horror Editie|(Niemand Ontsnapt)')
+T('Hagenees', 'Ome|Tante|Lekkere|Ouwe|Kleine',
+  'Sjaak|Kees|Henkie|Ria|Joop|Bep|Truus|Gerrit|Ab|Mien|Dirk|Nel|Wim|Hennie|Kobus|Riet|Fred|Toos|Piet|Cor|Jopie|Leen|Annie|Arie|Thea|Rinus|Greet|Hans|Ger|Lenie|Bertus|Sientje',
+  'van de Markt|uit Sjeveningen|uit de Schilderswèk|uit Loosduine|van de Laan')
 SETS_NL = SETS
 
 
