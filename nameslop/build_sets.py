@@ -13,8 +13,8 @@ def T(topic, month, day, letter):
     SETS.append({'topic': topic, 'month': S(month), 'day': S(day), 'letter': S(letter)})
 
 T('name generator', 'The Ultimate|Your Official|Certified|Totally Real|Viral',
-  'goose|wizard|pirate|emo band|cryptid|sourdough|wrestler|witch|haunted doll|viking|rapper|cult leader|cowboy|villain|superhero|frog|ghost|possum|goblin|medieval peasant|pub|startup|racehorse|dragon|mermaid|robot|garden gnome|seagull|raccoon|sea shanty|evil twin|boat',
-  'Name Generator|Name-o-matic|Name Machine|Name Quiz|Namer 3000')
+  'Name-o-matic|Namer|Naming Engine|Moniker Machine|Title Forge|Label Maker|Alias Oracle|Nickname Factory|Name Dispenser|Name Wizard|Name Machine|Christening Device|Baptizer|Name Cannon|Word Blender|Name Lab|Brand Engine|Moniker Mixer|Title Tumbler|Name Roulette|Name Slot Machine|Monikerator|Nameificator|Nameinator|Name Synthesizer|Name Printer|Name Vendor|Alias Factory|Handle Maker|Nomenclatron|Namesmith|Name Blaster',
+  '3000|Pro|Deluxe|Plus|.exe')
 T('agency name', 'The|Wandering|Microwaved|nighttime|Seamless',
   'vibe check|shrimp|backlog|oat milk|frictionless|goblin|parquet|hamster|paradox|lorem|cement|canopy|side quest|mulch|temple|pickle|bandwidth|dumpster|liminal|spaghetti|sentinel|wiggle|chrome|meatball|serendipity|silo|goose|nighttime|kaleidoscope|ripple|afterparty|sunburn',
   'collective|studio|agency|shrimp|assembly')
@@ -320,8 +320,8 @@ T('French wine château', 'Château|Domaine|Clos|Maison|Cuvée',
 SETS_EN, SETS = SETS, []
 
 T('naamgenerator', 'De Ultieme|Jouw Officiële|Gecertificeerde|Echte|Virale',
-  'kabouter|gans|tovenaar|piraten|snackbar|heksen|meeuwen|kroeg|worstelaars|rappers|spook|superhelden|schurken|katten|honden|polder|dorp|fiets|cocktail|kroket|frituursnack|start-up|vergadering|boot|duiven|ridder|draken|zeemeermin|robot|cowboy|wasberen|prinsessen',
-  'naamgenerator|naam-o-matic|namenmachine|naamquiz|namenfabriek')
+  'naam-o-matic|namenmachine|namenfabriek|naamautomaat|namenmixer|naambedenker|namenkanon|doopmachine|naamsmederij|namenlab|naamtovenaar|naamblender|naamprinter|namenautomatiek|namenroulette|naamgokkast|bijnaamfabriek|aliasmachine|naamkiezer|naamschepper|naammolen|namenpers|naamdispenser|naamorakel|doopvont|naamverzinner|namenoven|namenbakkerij|naamfrituur|naamkraam|namenkermis|naambrouwerij',
+  '3000|Pro|Deluxe|Plus|.exe')
 
 T('kattennaam', 'Meneer|Kleine|Dikke|Mevrouw|Professor',
   'kroket|frikandel|stroopwafel|poffertje|bitterbal|hagelslag|pindakaas|drop|kaasje|tompouce|oliebol|spruitje|knakworst|beschuit|muisje|appelflap|boterham|speculaas|pannenkoek|vla|kibbeling|patatje|sateetje|rookworst|eierkoek|zuurkool|hutspot|gevulde koek|krentenbol|mayo|komkommer|ontbijtkoek',
