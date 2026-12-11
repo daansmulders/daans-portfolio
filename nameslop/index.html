@@ -95,6 +95,11 @@ details#maker[open]{padding-bottom:16px}
 
 .status{font-size:13.5px;color:var(--muted);min-height:21px;margin-top:10px}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+/* phone fallback when the share sheet is missing: the image full screen, press and hold to save */
+#viewer{position:fixed;inset:0;z-index:10;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;background:rgba(10,8,20,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;text-align:center}
+#viewer.open{display:flex}
+#viewer img{max-width:100%;max-height:72vh;-webkit-touch-callout:default;user-select:auto;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+#viewer p{margin:0;font-size:15px}
 
 /* the card is deliberately not glass: a flat, square, printed object with a hard shadow */
 .poster{position:sticky;top:24px;border-radius:0;padding:0;background:#fff;--hard:light-dark(#0d0d0d,#f3f1ff);border:3px solid var(--hard);box-shadow:14px 14px 0 var(--hard)}
@@ -155,6 +160,7 @@ details#maker[open]{padding-bottom:16px}
 
   <section class="poster" id="poster"><canvas id="c" width="1600" height="1930" aria-label="Name generator chart"></canvas></section>
 </main>
+<div id="viewer" role="dialog" aria-modal="true" aria-labelledby="viewer-hint"><img alt=""><p id="viewer-hint"></p><button type="button" id="viewer-close" class="ghost"></button></div>
 
 <script>
 {
@@ -167,7 +173,7 @@ const I18N = {
     maker: 'Make your own', mtopic: "It's a … generator", mtopicph: 'office plant',
     mmonth: 'Birth month <small>(first word)</small>', mday: 'Birth day <small>(one per line, 32 of them)</small>', mletter: 'First letter of first name <small>(last word)</small>',
     from: 'Start from this card', fill: 'Fill blanks randomly', clear: 'Clear', lives: 'Your card lives in the link: copy it to share it.',
-    style: 'Style', save: 'Save image', copyimg: 'Copy image', copylink: 'Copy link',
+    style: 'Style', save: 'Save image', saveMobile: 'Save or share', hold: 'Press and hold the image to save it.', close: 'Close', copyimg: 'Copy image', copylink: 'Copy link',
     title: (t) => `${t} generator`, hMonth: 'birth month', hDay: 'birth day', hLetter: 'first letter of first name', something: 'something',
     topics: (n, of) => (of == null ? `${n} topics` : `${n} of ${of} topics`), days: (n, extra) => `${n} of 32 days filled` + (extra ? ' (extra lines are ignored)' : ''),
     shuffled: 'shuffled', chart: 'chart', linkOk: 'Link copied.', linkNo: 'Copying was blocked by the browser.', imgOk: 'Image copied.', imgNo: 'Copying images is blocked here. Use Save image.',
@@ -180,7 +186,7 @@ const I18N = {
     maker: 'Maak je eigen', mtopic: 'Het is een …-generator', mtopicph: 'kamerplant',
     mmonth: 'Geboortemaand <small>(eerste woord)</small>', mday: 'Geboortedag <small>(één per regel, 32 stuks)</small>', mletter: 'Eerste letter van je voornaam <small>(laatste woord)</small>',
     from: 'Begin met deze kaart', fill: 'Vul de rest willekeurig', clear: 'Wissen', lives: 'Je kaart zit in de link: kopieer hem om te delen.',
-    style: 'Stijl', save: 'Afbeelding opslaan', copyimg: 'Kopieer afbeelding', copylink: 'Kopieer link',
+    style: 'Stijl', save: 'Afbeelding opslaan', saveMobile: 'Bewaar of deel', hold: 'Houd de afbeelding ingedrukt om hem te bewaren.', close: 'Sluiten', copyimg: 'Kopieer afbeelding', copylink: 'Kopieer link',
     title: (t) => `${t}-generator`, hMonth: 'geboortemaand', hDay: 'geboortedag', hLetter: 'eerste letter van je voornaam', something: 'iets',
     topics: (n, of) => (of == null ? `${n} onderwerpen` : `${n} van ${of} onderwerpen`), days: (n, extra) => `${n} van 32 dagen ingevuld` + (extra ? ' (extra regels tellen niet mee)' : ''),
     shuffled: 'gehusseld', chart: 'kaart', linkOk: 'Link gekopieerd.', linkNo: 'De browser blokkeert kopiëren.', imgOk: 'Afbeelding gekopieerd.', imgNo: 'Afbeeldingen kopiëren lukt hier niet. Gebruik Afbeelding opslaan.',
@@ -400,10 +406,38 @@ addEventListener('hashchange', () => { if (langFromHash() !== lang) setLang(lang
 
 /* ---------------------------------------------------------------- getting the image out */
 const fileName = () => `${set.topic.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'my'}-generator${st.id === 'classic' ? '' : '-' + st.id}${set.seed ? '-shuffled' : ''}.png`;
-$('save').addEventListener('click', () => cv.toBlob((blob) => {
-  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: fileName() });
-  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-}, 'image/png'));
+/* phones get the system share sheet (Save Image puts it in the camera roll); desktops download */
+const isPhone = () => matchMedia('(pointer: coarse)').matches && matchMedia('(hover: none)').matches;
+const pngFile = () => {
+  // synchronous on purpose: the share sheet only opens while the tap still counts
+  const bin = atob(cv.toDataURL('image/png').split(',')[1]), bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new File([bytes], fileName(), { type: 'image/png' });
+};
+function openViewer(file) {
+  const img = $('viewer').querySelector('img');
+  if (img.src) URL.revokeObjectURL(img.src);
+  img.src = URL.createObjectURL(file); img.alt = cv.getAttribute('aria-label');
+  $('viewer-hint').textContent = L.hold; $('viewer-close').textContent = L.close;
+  $('viewer').classList.add('open'); $('viewer-close').focus();
+}
+const closeViewer = () => { $('viewer').classList.remove('open'); $('save').focus(); };
+$('viewer-close').addEventListener('click', closeViewer);
+$('viewer').addEventListener('click', (e) => { if (e.target === $('viewer')) closeViewer(); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('viewer').classList.contains('open')) closeViewer(); });
+$('save').addEventListener('click', () => {
+  if (isPhone()) {
+    const file = pngFile();
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], title: L.title(set.topic) }).catch((e) => { if (e.name !== 'AbortError') openViewer(file); });
+    } else openViewer(file);
+    return;
+  }
+  cv.toBlob((blob) => {
+    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: fileName() });
+    a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }, 'image/png');
+});
 $('copylink').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(location.href); status(L.linkOk); } catch (_) { status(L.linkNo); }
 });
@@ -423,6 +457,7 @@ function setLang(l, { fromLink = false } = {}) {
   document.querySelectorAll('[data-t]').forEach((el) => { el.innerHTML = L[el.dataset.t]; });
   document.querySelectorAll('[data-tp]').forEach((el) => { el.placeholder = L[el.dataset.tp]; });
   for (const b of $('lang').children) b.setAttribute('aria-pressed', b.dataset.lang === lang);
+  if (isPhone()) $('save').textContent = L.saveMobile;
   for (const b of $('styles').children) b.textContent = styleName(STYLES.find((x) => x.id === b.dataset.id));
   mk('m-month', MONTHS, 'm-m'); dayCount();
   status('');
