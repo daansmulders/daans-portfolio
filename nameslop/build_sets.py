@@ -15,6 +15,15 @@ def T(topic, month, day, letter):
 T('name generator', 'The Ultimate|Your Official|Certified|Totally Real|Viral',
   'Name-o-matic|Namer|Naming Engine|Moniker Machine|Title Forge|Label Maker|Alias Oracle|Nickname Factory|Name Dispenser|Name Wizard|Name Machine|Christening Device|Baptizer|Name Cannon|Word Blender|Name Lab|Brand Engine|Moniker Mixer|Title Tumbler|Name Roulette|Name Slot Machine|Monikerator|Nameificator|Nameinator|Name Synthesizer|Name Printer|Name Vendor|Alias Factory|Handle Maker|Nomenclatron|Namesmith|Name Blaster',
   '3000|Pro|Deluxe|Plus|.exe')
+T('elf name', 'Jingle|Twinkle|Sparkle|Tinsel|Frosty',
+  'Sprout|Gingerbread|Snowball|Mittens|Cranberry|Pudding|Nutmeg|Cinnamon|Candy Cane|Eggnog|Mistletoe|Holly|Marzipan|Chestnut|Stocking|Sleigh|Icicle|Cracker|Bauble|Garland|Fruitcake|Turkey|Gravy|Sherry|Wrapping Paper|Pinecone|Fireplace|Snowflake|Reindeer|Biscuit|Mince Pie|Pigs in Blankets',
+  'McJingles|Toes|Pants|von Sleigh|the Overworked')
+T('reindeer name', 'Captain|Little|Big|Sir|Lady',
+  'Thunderhooves|Snowdrift|Glitterbum|Frostbite|Pudding|Antlers|Sprinkles|Blizzard|Moonbeam|Nibbles|Tinsel|Biscuit|Rocket|Hoofington|Sleet|Velvet|Gumdrop|Snort|Twinkletoes|Marshmallow|Clatter|Jingle|Puddle|Fudge|Sledge|Avalanche|Mittens|Crumble|Nugget|Bonk|Turbo|Gravy',
+  'the Lost|Junior|the Unreliable|von Lapland|the Ninth')
+T('Christmas jumper', 'Festive|Itchy|Ugly|Glittery|Knitted',
+  'Pudding|Reindeer|Snowman|Penguin|Robin|Sprout|Gingerbread Man|Turkey|Polar Bear|Santa|Elf|Llama|Corgi|Dinosaur|Snowflake|Christmas Tree|Bauble|Candle|Cracker|Stocking|Owl|Cat|Moose|Sloth|Narwhal|Pizza|Unicorn|Hedgehog|Squirrel|Fox|Bear|Goose',
+  'with Bells|That Lights Up|from Nan|with Pompoms|(Size XXL)')
 T('agency name', 'The|Wandering|Microwaved|nighttime|Seamless',
   'vibe check|shrimp|backlog|oat milk|frictionless|goblin|parquet|hamster|paradox|lorem|cement|canopy|side quest|mulch|temple|pickle|bandwidth|dumpster|liminal|spaghetti|sentinel|wiggle|chrome|meatball|serendipity|silo|goose|nighttime|kaleidoscope|ripple|afterparty|sunburn',
   'collective|studio|agency|shrimp|assembly')
@@ -322,6 +331,15 @@ SETS_EN, SETS = SETS, []
 T('naamgenerator', 'De Ultieme|Jouw Officiële|Gecertificeerde|Echte|Virale',
   'naam-o-matic|namenmachine|namenfabriek|naamautomaat|namenmixer|naambedenker|namenkanon|doopmachine|naamsmederij|namenlab|naamtovenaar|naamblender|naamprinter|namenautomatiek|namenroulette|naamgokkast|bijnaamfabriek|aliasmachine|naamkiezer|naamschepper|naammolen|namenpers|naamdispenser|naamorakel|doopvont|naamverzinner|namenoven|namenbakkerij|naamfrituur|naamkraam|namenkermis|naambrouwerij',
   '3000|Pro|Deluxe|Plus|.exe')
+T('kerstelf', 'Jingel|Twinkel|Glitter|Klingel|Sneeuw',
+  'Spruitje|Peperkoek|Sneeuwbal|Want|Veenbes|Pudding|Nootmuskaat|Kaneel|Zuurstok|Advocaat|Maretak|Hulst|Marsepein|Kastanje|Sok|Slee|IJspegel|Knalbonbon|Kerstbal|Slinger|Kerststol|Kalkoen|Jus|Glühwein|Cadeaupapier|Dennenappel|Haardvuur|Sneeuwvlok|Rendier|Kerstkransje|Gourmetstel|Rollade',
+  'Bellemans|Puntmuts|van de Noordpool|de Overwerkte|Tenen')
+T('rendiernaam', 'Kapitein|Kleine|Grote|Meneer|Mevrouw',
+  'Donderhoef|Sneeuwjacht|Glitterkont|Vriesvinger|Pudding|Gewei|Hagelslag|Sneeuwstorm|Maanstraal|Knabbel|Klatergoud|Koekje|Raket|Hoefnagel|IJzel|Fluweel|Snoepje|Snuif|Dribbel|Marshmallow|Gekletter|Bel|Plas|Karamel|Slee|Lawine|Want|Kruimel|Nugget|Bonk|Turbo|Jus',
+  'de Verdwaalde|Junior|de Onbetrouwbare|uit Lapland|de Negende')
+T('kersttrui', 'Feestelijke|Kriebelende|Lelijke|Glitter|Gebreide',
+  'pudding|rendier|sneeuwpop|pinguïn|roodborstje|spruitje|peperkoekmannetje|kalkoen|ijsbeer|kerstman|elf|lama|corgi|dinosaurus|sneeuwvlok|kerstboom|kerstbal|kaars|kerststol|kerstsok|uil|kat|eland|luiaard|narwal|pizza|eenhoorn|egel|eekhoorn|vos|beer|gans',
+  'met Belletjes|Die Oplicht|van Oma|met Pompons|(maat XXL)')
 
 T('kattennaam', 'Meneer|Kleine|Dikke|Mevrouw|Professor',
   'kroket|frikandel|stroopwafel|poffertje|bitterbal|hagelslag|pindakaas|drop|kaasje|tompouce|oliebol|spruitje|knakworst|beschuit|muisje|appelflap|boterham|speculaas|pannenkoek|vla|kibbeling|patatje|sateetje|rookworst|eierkoek|zuurkool|hutspot|gevulde koek|krentenbol|mayo|komkommer|ontbijtkoek',
@@ -449,6 +467,156 @@ T('prentenboek', 'Het Kleine|De Brave|Het Boze|De Verdrietige|De Dappere',
 T('Franse wijnchâteau', 'Château|Domaine|Clos|Maison|Cuvée',
   'de la Baguette|du Fromage|Le Croissant|des Escargots|de Pamplemousse|du Brie|de la Grenouille|du Petit Pois|des Moules|du Camembert|de la Crêpe|du Béret|de la Pétanque|du Mime|des Oignons|de la Moutarde|du Pigeon|des Vélos|de la Vache|du Saucisson|de Monsieur Chat|de la Grève|du Lundi|du Parapluie|de la Brioche|du Cornichon|des Champignons|de la Mayonnaise|du Gâteau|des Poireaux|de la Ratatouille|du Tracteur',
   'Grand Cru|Vieilles Vignes|Réserve|Supérieur|Premier Cru')
+T('dragqueennaam', 'Miss|Lady|Madame|Tante|Prinses',
+  'Kroket|Glitter|Hagelslag|Botox|Bitterbal|Vla|Fondue|Pailletten|Polder|Drama|Lipgloss|Chardonnay|Tompouce|Diva|Stroopwafel|Mascara|Champagne|Zebra|Klomp|Taart|Bubbels|Pruik|Hakken|Poffertje|Disco|Scandaal|Karamel|Parel|Spiegelbal|Advocaat|Tulp|Beha',
+  'Deluxe|van Oranje|Supreme|LaRue|Extravaganza')
+T('dj-naam', 'DJ|MC|Lil|Big|Dr.',
+  'bitterbal|subwoofer|kroket|laser|bassline|regenpak|frikandel|dropje|stroboscoop|bassdrop|vinyl|dijk|polder|glowstick|techno|tosti|windmolen|reverb|hagelslag|kliko|confetti|rookmachine|zweet|oordop|disco|afterparty|tramlijn|beat|fietsbel|hardstyle|ruis|echo',
+  'Bass|Beats|Remix|Live|in de Mix')
+T('metalband', 'Bloedige|Zwarte|Duistere|Vervloekte|Eeuwige',
+  'Doodskist|Bijl|Storm|Schedel|Drakenvuur|Kraai|Vagevuur|Graftombe|Donder|Lijkwade|Wolf|Hel|Rouw|Kettingzaag|Moeras|Ondergang|Kerker|Inktvis|Gier|Bliksem|Vlam|Kruis|Kraken|Pest|IJzer|Vuurzee|Zwaard|Ravijn|Spinnenweb|Gebeente|Tandarts|Kaasschaaf',
+  'Verdoemenis|Apocalyps|Ontbinding|Vernietiging|Verderf')
+T('volkszanger', 'Hele|Kleine|Zingende|Grote|Ome',
+  'Henkie|Johnny|Frans|Dirk|Ria|Kees|Wim|Truus|Arie|Bennie|Marco|Joke|Piet|Gerrit|Toon|Ans|Harry|Willy|Sjaak|Corrie|Jannes|Bertus|Lenie|Ronnie|Gijs|Marga|Freddy|Klaas|Nel|Theo|Bep|Rinus',
+  'van de Kermis|uit de Jordaan|en de Smartlappen|Live in Ahoy|& Band')
+T('carnavalsvereniging', 'CV De|De Lollige|De Natte|De Zatte|De Dolle',
+  'Kwakkels|Mosselen|Zwijnen|Druiloren|Kikkers|Uilen|Klompen|Narren|Kabouters|Zuipers|Pinten|Ganzen|Bokken|Hazen|Pruttelaars|Zotten|Biggen|Kraaien|Klokken|Toeters|Snorren|Vlaaien|Muilen|Worsten|Ezels|Kneuters|Dweilen|Bellen|Hanen|Paters|Bierviltjes|Stoepkrijters',
+  'Alaaf|van Oeteldonk|1911|vur Altijd|Op Tilt')
+T('schlagerhit', 'Ik Wil|Jij Bent|Laat Me|Kom Op|Zij Was',
+  'Mijn Bitterbal|Een Vrijgezel|Mijn Caravan|Het Zonnetje|De Liefde|Op Het Strand|Zo Alleen|Mijn Vlaai|De Polonaise|Een Zoen|Op Vakantie|In De Kroeg|Mijn Schatje|Weer Thuis|De Kermis|Mijn Moeder|Nog Één Rondje|De Maan|Het Feest|Op De Dijk|Te Laat|In Mijn Hart|Je Brommer|Een Biertje|De Tranen|Mallorca|De Bus|Mijn Leven|De Dansvloer|Het Accordeon|Mijn Hondje|De Jukebox',
+  '(Remix)|Lalala|Ohohoh|Voor Altijd|Nananana')
+T('parfum', 'Eau de|Essence de|Nuit de|Parfum de|Brume de',
+  'Kroket|Regen|Polder|Sloot|Natte Hond|Hooiberg|Fietsband|Dropje|Kaas|Stroopwafel|Zuurkool|Haring|Bitterbal|Trein|Turf|Tram|Tulp|Zeewier|Mosterd|Komkommer|Vochtplek|Spruitje|Benzine|Stal|Kerkbank|Zwembad|Bakfiets|Sauna|Oma|Kantine|Frituur|Kliko',
+  'Intense|Pour Homme|No. 7|Absolu|Sauvage')
+T('kaassoort', 'Oude|Jonge|Belegen|Extra Belegen|Romige',
+  'Henk|Truus|Koe|Boer|Molen|Polder|Dijk|Klomp|Kerk|Weide|Sloot|Kelder|Grot|Turf|Hooi|Mosterd|Brandnetel|Komijn|Truffel|Walnoot|Bieslook|Paprika|Knoflook|Fenegriek|Pesto|Drop|Rook|Zee|Klooster|Oma|Dorp|Opa',
+  'Kaas|Brokkel|Wiel|Blok|Rasp')
+T('Zweeds meubel', 'Kläpp|Snorb|Fjörk|Brüd|Smål',
+  'ödla|ärsk|blöpp|snurre|fnysk|gröt|klümp|pöss|vipp|dröm|knörr|stäkk|bläpp|fjäll|snöt|krüm|hylla|rösk|tjärn|flörp|björk|skrot|möss|dänk|glöp|pütt|knäck|tröst|vräk|slösk|plunk|bümm',
+  'Boekenkast|Lamp|Kruk|Bank|Kast')
+T('verfkleur', 'Zacht|Diep|Mat|Warm|Koel',
+  'Kantinegrijs|Slootgroen|Polderbruin|Kroketgoud|Vochtplekbeige|Mayowit|Kerkbankbruin|Regenluchtgrijs|Spruitjesgroen|Tramgeel|Bakfietsblauw|Hagelslagzwart|Vlaroze|Zuurkoolgeel|Haringzilver|Wachtkamergroen|Frituurgoud|Klikogrijs|Dropzwart|Leverworstroze|Stoeptegelgrijs|Bitterbalbruin|Oranjebitter|Tulprood|Dijkgroen|Mosselblauw|Schoonmoederpaars|Theezakjebruin|Turfbruin|Kauwgomroze|Zeemeeuwwit|Koffievlekbruin',
+  '(mat)|(hoogglans)|(zijdeglans)|Spijt|Nooit Meer')
+T('nagellakkleur', 'Glanzend|Glitter|Neon|Pastel|Metallic',
+  'Snackbar|Drama|Ex|Maandag|Roddel|Bingo|Ruzie|Kater|Kermis|Bubbels|Scooter|Brunch|Festival|Kapper|Zonnebank|Spritz|Tompouce|Prosecco|Afterparty|Moederdag|Dansvloer|Selfie|Ghosting|Sms|Schoonmoeder|Glitterbal|Uitverkoop|Sauna|Discobal|Cocktail|Barbecue|Karaoke',
+  'Roze|Rood|Goud|Paars|Koraal')
+T('geurkaars', 'Gezellige|Knusse|Zachte|Warme|Rustige',
+  'Oma’s Zolder|Natte Hond|Kroket|Kerstboom|Sauna|Bakkerij|Treincoupé|Kantine|Sportschool|Kapsalon|Regenjas|Zwembad|Kelder|Boekwinkel|Fietsenstalling|Dierenwinkel|Bouwmarkt|Kringloop|Stal|Frituur|Benzinepomp|Tandarts|Kerk|Brandweer|Bibliotheek|Pannenkoekhuis|Wasserette|Snoepwinkel|Turfmoeras|Sloot|Kermis|Ex',
+  'Herfst|Avond|Momentje|Sfeer|Spijt')
+T('gebakje', 'Mini|Dubbele|Gevulde|Krokante|Royale',
+  'tompouce|bossche bol|appelflap|moorkop|slagroomsoes|eclair|kersenvlaai|krakeling|bokkenpoot|spritsje|gevulde koek|kokosmakroon|kaneelbol|saucijzenbroodje|oliebol|appelbeignet|krentenbol|boterkoek|cupcake|donut|croissant|brownie|wafel|kwarktaart|schuimpje|zandkoekje|poffertje|kruidnoot|speculaasje|duivekater|rumbol|amandelbroodje',
+  'Deluxe|met Slagroom|Speciaal|van Oma|XL')
+T('ontbijtgranen', 'Krokante|Choco|Honing|Super|Mega',
+  'Kabouters|Pops|Loops|Crunch|Flakes|Kussentjes|Rondjes|Sterretjes|Monsters|Planeten|Raketten|Wolkjes|Bommetjes|Steentjes|Puffs|Krullen|Dinosaurussen|Ballen|Schelpjes|Kokertjes|Vlokken|Muesli|Knotsen|Spiraaltjes|Bonken|Brokken|Spikkels|Pijltjes|Ringen|Cijfers|Letters|Hartjes',
+  'met Suiker|Extra Suiker|Zonder Smaak|Nu Met Vezels|& Melk')
+T('discotheek', 'Club|Disco|Dancing|Bar|Danspaleis',
+  'Neon|Spiegelbal|Kelder|Bunker|Lasershow|Zweet|Afterparty|Stroboscoop|Kater|Wodka|Rookmachine|Moonwalk|Glitter|Bubbels|Karaoke|Ochtendgloren|Sterrenstof|Galaxy|Flamingo|Cobra|Panter|Zebra|Kristal|Fluweel|Tropicana|Miami|Ibiza|Vegas|Tornado|Vortex|Eclips|Satelliet',
+  'Deluxe|2000|Nightlife|& Lounge|XL')
+T('kapperszaak', 'Kapsalon|Hair|Studio|Coiffure|Salon',
+  'Haarmonie|Knipoog|Krul & Zo|Kop Op|Hairlemmer|Knip Knap|Haarlekijn|Föhn & Zo|Pluk|Lokken|Kuif|Haarspeldbocht|Hairport|Schaar & Zo|Kortweg|Hair We Go|Knipperlicht|Kapsones|Hairbarium|Kruin|Coupe Soleil|Lange Lokken|Kale Kees|Shampoodle|Hairspray|Krullenbol|Toupetje|Pony Express|Haarlijn|Tondeuse|Kapjes|Wilde Haren',
+  '& Zo|by Sandra|Unisex|& Nagels|Express')
+T('viskraam', 'Vishandel|Viskraam|Visboer|Vispaleis|Viskar',
+  'Kibbeling|Haring|Makreel|Paling|Lekkerbek|Garnaal|Mossel|Kreeft|Zalm|Schol|Bokking|Ansjovis|Tong|Sardien|Kabeljauw|Inktvis|Rolmops|Zeewier|Oester|Krab|Tonijn|Spiering|Wijting|Bot|Zeeduivel|Snoek|Karper|Baars|Poon|Rog|Wulk|Zeekat',
+  '& Zn.|aan Zee|op Wielen|Express|de Snelle')
+T('camping', 'Camping|Vakantiepark|Boerencamping|Kampeerterrein|Glamping',
+  'De Natte Tent|Het Muggenbos|De Zandbak|Het Modderveld|De Brakke Sloot|Het Wespennest|Het Lekke Luchtbed|Het Toiletgebouw|De Kampvuurkuil|De Gezellige Greppel|Het Zure Weitje|De Waslijn|Het Hoekje|Zonnedauw|De Kabouterhoek|Het Paddenstoelenbos|De Regenboog|Het Vossenhol|De Koeienvlaai|Het Windgat|De Kampwinkel|De Scheerlijn|Het Zwembadje|De Speeltuin|De Caravanstalling|Het Rietveld|De Slagboom|De Vlonder|Het Grasveld|De Barbecue|De Haringpen|Het Tentstokje',
+  '(geen wifi)|aan het Meer|★|★★|in de Regen')
+T('pretparkattractie', 'De|Super|Wilde|Gekke|Duizelige',
+  'Draaimolen|Achtbaan|Botsauto|Zweefmolen|Spookhuis|Wildwaterbaan|Valtoren|Schommelschip|Theekopjes|Reuzenrad|Doolhof|Spiegelpaleis|Kabelbaan|Boomstam|Raket|Spin|Octopus|Tornado|Vrije Val|Looping|Mijntrein|Draak|Waterglijbaan|Trampoline|Kermisbeer|Lachspiegel|Bobslee|Paddenstoel|Zwiep|Kotsbaan|Rollercoaster|Glijbaan',
+  'Express|XL|van de Dood|Junior|Extreme')
+T('renpaard', 'Snelle|Dappere|Gouden|Wilde|Lieve',
+  'Bliksem|Tornado|Kroket|Hooiberg|Dinsdag|Belastingaangifte|Wervelwind|Spruitje|Komeet|Zondagsrust|Hypotheek|Fluweel|Donder|Regenjas|Vlam|Stroopwafel|Zeebries|Paardenbloem|Kaasschaaf|Vergadering|Middagdutje|Storm|Meteoor|Wolk|Galop|Tegenwind|Raket|Rookworst|Dropje|Haring|Thermoskan|Pindakaas',
+  'Express|de Tweede|van Stal|Junior|Glorie')
+T('influencer', 'Team|Lifestyle|Echte|Fit|Real',
+  'Bitterbal|Vibes|Glow|Detox|Matcha|Avocado|Mindset|Hustle|Smoothie|Selfcare|Boho|Glitter|Yoga|Festival|Brunch|Proteïne|Wellness|Spritz|Lash|Sunset|Sushi|Barista|Goals|Hashtag|Filter|Unboxing|Collab|Merch|Ringlamp|Haul|Morning Routine|Clean Eating',
+  'Queen|Life|Vlogs|Official|met Kortingscode')
+T('podcast', 'De|Echte|Kleine|Late|Eerlijke',
+  'Koffiepraat|Kantinegesprekken|Fietsgesprekken|Zolderpraat|Borrelpraat|Roddels|Wachtkamer|Keukentafel|Kroegpraat|Stoepkrijt|Sloot|Treinpraat|Douchegedachten|Dijkgesprekken|Lasagne|Kampvuur|Hangplek|Brainfarts|Midlife|Schuurgesprekken|Kater|Truecrime|Boomer|Dinsdag|Zijspoor|Ruis|Mopperhoek|Huiskamer|Wasmachine|Bijzaak|Achterbank|Ochtendhumeur',
+  'Podcast|Pod|Sessies|met Henk|Afl. 412')
+T('Scandinavische misdaadserie', 'De|Het|Donkere|Koude|Stille',
+  'Fjord|Sneeuw|Mist|IJs|Moeras|Eiland|Vuurtoren|Veerboot|Bos|Wolf|Vissersdorp|Hut|Brug|Haven|Sauna|Kerk|Mijn|Gletsjer|Zwijgen|Nacht|Rendier|Kraai|Spoor|Meer|Storm|Winter|Schaduw|Ravijn|Elanden|Lijkwade|Noorderlicht|Haring',
+  '(seizoen 4)|— Deel 2|Moorden|Geheimen|van Sven')
+T('soapserie', 'Goede|Slechte|Verboden|Gebroken|Geheime',
+  'Liefde|Tijden|Harten|Leugens|Vrienden|Buren|Dromen|Zaken|Kussen|Tranen|Wraak|Erfenis|Families|Zonden|Dagen|Nachten|Beloftes|Geheimen|Ruzies|Affaires|Tweelingen|Echtscheidingen|Bruiloften|Ziekenhuizen|Ontvoeringen|Comapatiënten|Huwelijken|Kantoortuinen|Rivalen|Schoonmoeders|Verdachten|Ontmaskeringen',
+  'in de Polder|Aflevering 8000|& Geheimen|aan Zee|(herhaling)')
+T('kookprogramma', 'Koken met|Bakken met|Smullen met|Frituren met|Stoven met',
+  'Henk|Oma|de Buurman|een Gans|Truus|je Ex|de Burgemeester|een Robot|de Pastoor|een Spook|Opa|Johnny|een Kabouter|de Tandarts|een Piraat|de Postbode|een Influencer|Ria|de Juf|een Wasbeer|de Loodgieter|Kees|een Zeemeeuw|de Bakker|Tante Bep|een Koe|de Kapper|een Tovenaar|de Schoonmoeder|Sjaak|een Dinosaurus|de Belastingdienst',
+  'in de Keuken|op Zondag|Live|en Vrienden|op de Camping')
+T('cryptomunt', 'Mega|Moon|Safe|Baby|Turbo',
+  'Kroket|Frikandel|Haring|Klomp|Tulp|Stroop|Dijk|Polder|Gans|Kaas|Molen|Drop|Fiets|Vla|Pinda|Hagel|Bitterbal|Zeemeeuw|Kabouter|Duif|Snack|Spruit|Mossel|Wafel|Poffer|Hutspot|Pannenkoek|Oliebol|Rookworst|Bakfiets|Kliko|Zuurkool',
+  'Coin|Token|Inu|Chain|Cash')
+T('AI-model', 'Mega|Turbo|Deep|Neural|Open',
+  'Kroket|Kabouter|Capybara|Gans|Molen|Haring|Tulp|Zeehond|Polder|Wasbeer|Egel|Klomp|Dijk|Bever|Kikker|Duif|Pinguïn|Otter|Lama|Uil|Mol|Spreeuw|Reiger|Fret|Alpaca|Hamster|Mus|Das|Ree|Zeemeeuw|Ekster|Kraai',
+  '7B|Turbo|Mini|Instruct|Pro Max')
+T('app', 'Snel|Slim|Mijn|Easy|Hey',
+  'Kroket|Parkeer|Afval|Bingo|Buren|Fiets|Hond|Plant|Vla|Regen|Afspraak|Klusser|Kliko|Ruzie|Date|Was|Boodschap|Bonnetje|Stem|Mopper|Snack|Wekker|Stap|Slaap|Water|Spaar|Klaag|Roddel|Wijk|Treinvertraging|Taart|Tosti',
+  'App|ly|r|Go|Plus')
+T('wifi-netwerk', 'FBI|Niet|Gratis|Geheim|Buurman',
+  'Busje|Jouw Wifi|Wifi|Kroket|Virus|Router|Netwerk|Hotspot|Bunker|Zolder|Kelder|Schuur|Kamer|Signaal|Verbinding|Antenne|Vla|Hangplek|Dropje|Kabouter|Muis|Toren|Kanaal|Wolk|Zender|Satelliet|Bitterbal|Fietsenhok|Tuinhuis|Caravan|Kliko|Spookhuis',
+  '5G|Gast|_2.4GHz|Hacked|Nee')
+T('ruimteschip', 'USS|De|Ruimteschip|Sterrenschip|Kruiser',
+  'Kroket|Komeet|Nebula|Hagelslag|Pulsar|Orion|Polder|Stroopwafel|Galaxy|Meteoor|Supernova|Zwart Gat|Tulp|Kosmos|Eclips|Nova|Quasar|Andromeda|Satelliet|Raket|Planeet|Asteroïde|Maanlander|Sterrenstof|Lichtjaar|Zwaartekracht|Meteorenregen|Haring|Ruimtepuin|Bitterbal|Melkweg|Klomp',
+  'I|II|Prime|Infinity|X')
+T('planeet', 'Planeet|Exoplaneet|Dwergplaneet|Maan|Ster',
+  'Kroket|Zorg|Bliep|Xylor|Gnarp|Zoeb|Flurb|Kwak|Plonk|Zarg|Vleb|Murk|Glorp|Snerp|Kwab|Drol|Zoink|Blub|Frik|Pruttel|Zwiep|Knor|Brabbel|Kwek|Slurp|Floep|Klodder|Tjilp|Bonk|Gonzo|Wiebel|Dribbel',
+  'Prime|IV|B|-9|Minor')
+T('drakennaam', 'Grote|Oude|Vurige|Gouden|Zwarte',
+  'Vlam|Schubbe|Asbak|Kroket|Klauw|Gloed|Rook|Zwavel|Vulkaan|Donder|Sintel|Vleugel|Tand|Staart|Schat|Grot|Smaragd|Robijn|Hagel|Storm|Lava|Kraak|Bonk|Brand|Vonk|Gebrul|Kolen|Barbecue|Gril|Fikkie|Steenkool|Gasfornuis',
+  'de Verschroeier|Vuurbek|de Hongerige|Asadem|Jr.')
+T('elfennaam', 'Aël|Lor|Ely|Thal|Fae',
+  'Maanblad|Dauwdruppel|Sterlicht|Bloesemveer|Mosvoet|Windfluister|Beekzang|Varenhart|Zilverveer|Wilgentak|Parelmoer|Nevelzang|Vlinderhart|Klavertje|Lelieblad|Berkenbast|Rozenknop|Regenlied|Sneeuwvlok|Vonkenoog|Glansvleugel|Hazelnoot|Libellevleugel|Lavendel|Ochtendbries|Kristalbeek|Kersenbloesem|Paddenstoel|Herfstblad|Eikelhoed|Spinragdraad|Zonnestraal',
+  'van het Woud|van de Beek|uit de Heuvels|der Sterren|van Zwolle')
+T('riddernaam', 'Heer|Sir|Ridder|Jonkheer|Baron',
+  'Kroket|Dapper|Roest|Harnas|Lans|Schild|Zwaard|Toernooi|Draak|Burcht|Galop|Vizier|Helm|Banier|Kantelen|Ophaalbrug|Slotgracht|Paardenstaart|Maliënkolder|Strijdbijl|Knots|Kruistocht|Dijk|Polder|Haring|Bitterbal|Stoeptegel|Fietspomp|Klomp|Kaasschaaf|Regenjas|Thermoskan',
+  'de Dappere|de Roestige|zonder Paard|van het Hoekje|de Onverschrokkene')
+T('sekte', 'Kerk van|Sekte van|Orde van|Broeders van|Volgers van',
+  'de Heilige Kroket|het Eeuwige Dutje|de Laatste Bitterbal|de Gouden Klomp|de Natte Sok|het Grote Niets|de Zingende Gans|de Hemelse Vla|het Derde Oog|de Kosmische Haring|het Verloren Wachtwoord|de Heilige Kliko|de Onzichtbare Fiets|de Zevende Dinsdag|het Ruisende Riet|de Witte Wasbeer|de Glimmende Molen|het Diepe Moeras|de Kristallen Kaas|de Verboden Tosti|het Oude Stopcontact|de Dansende Tulp|de Gebroken Thermoskan|de Sluimerende Polder|de Gloeiende Dijk|het Heilige Spruitje|de Fluisterende Duif|de Laatste Trein|het Gouden Bonnetje|de Hongerige Meeuw|het Eeuwige Rondje|de Stille Kabouter',
+  '(Opgericht 1987)|en Zonen|Afdeling Zwolle|Reunited|(Geen Ontsnapping)')
+T('complottheorie', 'Wist je dat|Feit:|Bewezen:|Ogen open:|Mijn neef zegt:',
+  'duiven|meeuwen|windmolens|kabouters|ganzen|tulpen|stroopwafels|rotondes|zebrapaden|fietsen|bitterballen|wasberen|grachten|klompen|treinen|zeehonden|koeien|kraaien|dijken|molens|reigers|parkeermeters|tuinkabouters|frikandellen|eenden|stoeptegels|regenwolken|kroketten|egels|lantaarnpalen|bakfietsen|haringen',
+  'niet echt zijn|drones zijn|ons afluisteren|betaald worden|Belgisch zijn')
+T('geheim genootschap', 'Orde van de|Loge van de|Gilde van de|Kring van de|Bond van de',
+  'Gouden Kroket|Zwarte Klomp|Stille Haring|Geheime Vla|Verborgen Molen|Laatste Tulp|Zilveren Thermoskan|Fluisterende Dijk|Schaduwduif|Gemaskerde Gans|Ondergrondse Polder|Duistere Fiets|Eeuwige Sudoku|Verboden Bitterbal|Vergeten Stoeptegel|Nachtelijke Kliko|Natte Sok|Ruisende Rietkraag|Gloeiende Lantaarn|Vierde Dinsdag|Gekroonde Wasbeer|Rode Dropveter|Blinde Mol|Gebroken Kaasschaaf|Twaalfde Tafel|Slapende Kabouter|Gouden Bonnetje|Mysterieuze Mossel|Laatste Trein|Zwijgende Meeuw|Oude Rookworst|Witte Pantoffel',
+  '(Sinds 1642)|Afdeling Noord|en Aanverwanten|— Zeg Het Niemand|Eerste Klas')
+T('politieke partij', 'Partij voor|Beweging voor|Verbond voor|Unie voor|Alliantie voor',
+  'de Kroket|Gratis Parkeren|Meer Bitterballen|de Fiets|Minder Maandagen|de Dijk|Langere Weekenden|Oma|de Meeuw|het Middagdutje|Gratis Wifi|de Polder|de Tosti|Warmere Zomers|de Hangjeugd|Eerlijke Friet|de Gewone Man|de Kliko|Meer Vla|Snellere Treinen|de Tuinkabouter|Gratis Koffie|de Zure Regen|Lagere Huren|de Stamppot|Minder Regen|de Kabouter|Betere Kroketten|het Volkstuintje|Korte Vergaderingen|de Wasbeer|Rust en Ruimte',
+  '(PvdK)|Nu!|Vooruit|2.0|& Gezelligheid')
+T('vinexstraat', 'Laan van de|Hof van de|Pad van de|Erf van de|Singel van de',
+  'Ganzenbloem|Dotterbloem|Klaproos|Pinksterbloem|Sleutelbloem|Korenbloem|Zonnedauw|Boterbloem|Waterlelie|Klokjesbloem|Lavendel|Margriet|Duizendschoon|Akelei|Vergeet-mij-niet|Rozenbottel|Kamperfoelie|Wilgenroosje|Fluitekruid|Ereprijs|Paardenbloem|Brandnetel|Distel|Weegbree|Klaverzuring|Speenkruid|Herderstasje|Muurpeper|Zevenblad|Leeuwenbek|Vingerhoedskruid|Ooievaarsbek',
+  '1|12a|37|4-hoog|101')
+T('kerstfilm', 'Een|Kerst met|De Laatste|Stille|Witte',
+  'Kroket|Rendier|Kerstman|Sneeuwpop|Oliebol|Elf|Gourmetstel|Kerstboom|Schoonmoeder|Engel|Slee|Kerstpakket|Hulst|Sneeuwvlok|Kerststal|Piek|Kaars|Tulband|Kerstkrans|Maretak|Arreslee|Kerstmarkt|Glühwein|Kerstdiner|Kersttrui|Sneeuwbal|Kerstlied|Zuurkool|IJsbaan|Advocaat|Rollade|Peperkoek',
+  'in de Polder|op Kerstavond|aan Zee|— Een Kerstwonder|II')
+T('oliebollenkraam', 'De|Oliebollenkraam|Gebakkraam|Kraam|Bakkerij',
+  'Gouden Bol|Krentenbol|Poedersuiker|Appelflap|Vette Hap|Warme Bol|Oude Ketel|Frituurpan|Krakeling|Beignet|Bollenboer|Zoete Inval|Suikerwolk|Smulpaap|Lekkerbek|Vette Jan|Bolle Bep|Hete Hans|Dikke Dirk|Ouwe Gerrit|Zoete Zus|Kokende Kees|Gulle Gijs|Bolle Wangen|Suikerspin|Deegbal|Feestkraam|Bolletjes|Oudjaar|Knapperige Korst|Ronde Ruud|Spetterpan',
+  '& Zn.|sinds 1953|aan de Markt|op Wielen|Hollands Glorie')
+T('koeiennaam', 'Mevrouw|Tante|Ouwe|Grote|Lieve',
+  'Bertha|Klaartje|Mientje|Geesje|Dikkie|Bontje|Melkje|Rosa|Klara|Grietje|Hooi|Vlaai|Klontje|Botertje|Room|Weide|Gras|Klaver|Madelief|Boterbloem|Zuivel|Kwark|Hanna|Fien|Trui|Saar|Lotje|Joke|Wieke|Anneke|Moeke|Stientje',
+  'van de Wei|Boe|Uier|de Melkmachine|van Boer Henk')
+T('kippennaam', 'Kleine|Dikke|Tante|Ouwe|Lieve',
+  'Tok|Kakel|Pikkie|Ei|Veer|Kuiken|Snavel|Graan|Mais|Kruimel|Zus|Fien|Hennie|Pip|Klokje|Bonte|Pluisje|Spikkel|Nugget|Kroket|Haan|Kip|Scharrel|Krabbel|Gakkie|Wobbel|Toet|Dottie|Pikkel|Hanna|Gertje|Kakelien',
+  'Tokkel|van het Hok|de Leghen|Ei-ei|Scharrelaar')
+T('caviaanaam', 'Meneer|Kleine|Dikke|Prins|Mevrouw',
+  'Piep|Knor|Wortel|Komkommer|Hooi|Paprika|Pluis|Knuffel|Blokje|Peertje|Bolletje|Pinda|Snuffel|Biscuit|Spruitje|Kruimel|Popcorn|Brokje|Koekje|Muffin|Pompoen|Radijs|Sla|Andijvie|Boontje|Tomaat|Kokosnoot|Macaron|Mochi|Sushi|Dumpling|Hamster',
+  'de Piepert|Bolwangetje|Knorrie|Wiebelbips|Hooibaal')
+T('goudvisnaam', 'Kapitein|Meneer|Kleine|Admiraal|Dikke',
+  'Bubbel|Vin|Goud|Schub|Bloep|Plons|Bel|Glimmer|Zwem|Kieuw|Spetter|Wier|Kiezel|Glans|Ruis|Golf|Druppel|Parel|Sprot|Vlok|Plas|Kom|Kraantje|Koraal|Lis|Rimpel|Schelp|Duik|Snoet|Pluim|Bloeb|Flapper',
+  'de Derde|Junior|II|van de Kom|de Onsterfelijke')
+T('robotstofzuiger', 'Meneer|Kleine|Mevrouw|Robo|Commandant',
+  'Kruimel|Stof|Zuig|Piep|Botsbot|Rondje|Plint|Pluis|Bezem|Dweil|Wielen|Ronddraai|Zoem|Klem|Vastloper|Snoer|Hoekje|Bank|Kattenhaar|Muis|Puck|Draaikont|Schroef|Sensor|Accu|Dock|Wiebel|Zigzag|Brom|Snuffel|Schoonmaker|Trap',
+  '3000|de Botser|Turbo|de Vastgelopene|Ultra')
+T('zuurdesemstarter', 'Kleine|Ouwe|Bubbelende|Hongerige|Brave',
+  'Bubbel|Henk|Gist|Deeg|Bloem|Rogge|Spelt|Gerrit|Klodder|Pot|Zuurtje|Gisting|Bel|Roer|Brood|Kruim|Korst|Desem|Melk|Bep|Pruttel|Gorgel|Klont|Stinkie|Bruisje|Zompie|Plop|Burp|Kees|Gluton|Rijs|Knede',
+  'Jr.|de Levende|de Onsterfelijke|II|de Gistende')
+T('maffiabaas', 'Don|Grote|Ome|IJzeren|Dikke',
+  'Kroket|Frikandel|Gerrit|Rookworst|Haring|Henk|Bitterbal|Klomp|Kaas|Stroopwafel|Dropje|Vla|Sjaak|Kibbeling|Hutspot|Pindakaas|Spruit|Tosti|Zuurkool|Mossel|Poffertje|Bakfiets|Tulp|Kliko|Fietspomp|Hagelslag|Pannenkoek|Thermoskan|Dakgoot|Duif|Gans|Wasbeer',
+  'de Vis|Twee Vingers|van de Haven|Gladjanus|de Stille')
+T('yogastudio', 'Studio|Yoga|Zen|Flow|Soul',
+  'Lotus|Adem|Rust|Balans|Prana|Chakra|Mantra|Kaars|Wolk|Stilte|Kern|Maan|Zon|Boom|Kat|Koe|Hond Omlaag|Krijger|Kraai|Duif|Brug|Berg|Golf|Beek|Thee|Kombucha|Matcha|Kussen|Mat|Gong|Wierook|Ohm',
+  'Space|& Spirit|Collective|Lab|Amersfoort')
+T('escaperoom', 'Ontsnap uit|De Zaak van|Het Raadsel van|Vlucht uit|Gevangen in',
+  'de Kelder|het Spookhuis|de Belastingdienst|de Vergadering|het Woonwarenhuis|de Kantoortuin|de Tandarts|de Kringloop|de Schoonmoeder|de Sauna|het Gemeentehuis|de Snackbar|het Zwembad|de Bouwmarkt|de Wachtkamer|de Treinvertraging|het Kampeerterrein|de Kerk|de Zolder|het Fietsenhok|de Kerstmarkt|de Groepsapp|het Pannenkoekhuis|de Bibliotheek|het Verjaardagsfeest|de Sportkantine|de Supermarkt|de Kapper|het Doolhof|de Wasserette|de Kermis|de Vinexwijk',
+  '(60 min)|— Expert|Junior|Horror Editie|(Niemand Ontsnapt)')
 SETS_NL = SETS
 
 
