@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nameslop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Archivo:wdth,wght@100,800&family=Archivo+Black&family=Inter:wght@400;700&family=Fredoka:wght@500;700&family=Space+Mono:wght@400;700&family=Playfair+Display:wght@900&family=Old+Standard+TT:wght@400;700&family=Permanent+Marker&family=Caveat:wght@600;700&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --ink:light-dark(#1d1b2e,#f3f1ff);--muted:light-dark(rgba(29,27,46,.6),rgba(243,241,255,.62));
+  --base:light-dark(#e9e6f5,#15131f);
+  --glass:light-dark(rgba(255,255,255,.34),rgba(255,255,255,.07));
+  --glass-strong:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.14));
+  --rim:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.22));
+  --rim-low:light-dark(rgba(255,255,255,.25),rgba(255,255,255,.05));
+  --drop:light-dark(rgba(60,40,130,.16),rgba(0,0,0,.45));
+  --well:light-dark(rgba(233,230,245,.55),rgba(10,8,20,.35));
+  --well-dark:light-dark(rgba(120,105,180,.28),rgba(0,0,0,.55));
+  --well-light:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.07));
+  --accent:light-dark(#6d4aff,#a896ff);--on-accent:light-dark(#fff,#16161a);
+  --b1:light-dark(#ff9bd2,#8a2a7a);--b2:light-dark(#7fd8ff,#1d5a8a);--b3:light-dark(#ffe38a,#7a5a12);--b4:light-dark(#b9a2ff,#3d2a8a);--b5:light-dark(#9effd6,#145a4a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--base);color:var(--ink);font:15px/1.5 Inter,-apple-system,"SF Pro Text",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+
+/* the colour field the glass refracts */
+body::before{content:"";position:fixed;inset:-20vmax;z-index:-1;pointer-events:none;filter:blur(60px) saturate(140%);
+  background:radial-gradient(40vmax 40vmax at 14% 20%,var(--b1),transparent 68%),radial-gradient(44vmax 44vmax at 86% 14%,var(--b2),transparent 68%),
+             radial-gradient(40vmax 40vmax at 74% 88%,var(--b3),transparent 68%),radial-gradient(46vmax 46vmax at 20% 92%,var(--b4),transparent 68%),radial-gradient(30vmax 30vmax at 50% 50%,var(--b5),transparent 70%)}
+@media(prefers-reduced-motion:no-preference){body::before{animation:drift 28s ease-in-out infinite alternate}}
+@keyframes drift{to{transform:translate3d(4vmax,-3vmax,0) rotate(8deg) scale(1.06)}}
+
+/* glass: translucent fill, blur behind, bright top rim, faint lower rim, soft drop */
+.glass,main>section:first-child,details#maker{background:var(--glass);-webkit-backdrop-filter:blur(28px) saturate(170%);backdrop-filter:blur(28px) saturate(170%);
+  border:1px solid var(--rim-low);box-shadow:inset 0 1px 0 var(--rim),inset 0 -1px 0 var(--rim-low),inset 0 0 24px rgba(255,255,255,.06),0 20px 50px -12px var(--drop)}
+
+main{max-width:1240px;margin:0 auto;padding:28px 20px 56px;display:grid;grid-template-columns:minmax(0,410px) minmax(0,1fr);gap:28px;align-items:start}
+main>section:first-child{border-radius:32px;padding:22px 22px 24px}
+h1{font:800 clamp(38px,4.6vw,56px)/1 Inter,-apple-system,system-ui,sans-serif;margin:0 0 6px;letter-spacing:-.045em;
+  background:linear-gradient(120deg,var(--ink) 30%,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+label,.label{display:block;font-weight:600;font-size:13px;letter-spacing:.01em;margin:20px 0 8px;color:var(--muted)}
+
+/* neumorphic wells for typing */
+input,textarea{font:15px Inter,-apple-system,system-ui,sans-serif;width:100%;padding:11px 16px;border:0;border-radius:16px;color:var(--ink);min-height:46px;
+  background:var(--well);box-shadow:inset 3px 3px 7px var(--well-dark),inset -3px -3px 7px var(--well-light)}
+textarea{line-height:1.45;resize:vertical;border-radius:18px}
+input::placeholder,textarea::placeholder{color:var(--muted)}
+input:focus-visible,textarea:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* specular sheen across the big glass panels */
+main>section:first-child{position:relative;isolation:isolate}
+main>section:first-child::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:linear-gradient(135deg,rgba(255,255,255,.38) 0%,rgba(255,255,255,0) 32%,rgba(255,255,255,0) 70%,rgba(255,255,255,.14) 100%)}
+
+/* buttons: raised glass pills that press in */
+button{font:600 15px Inter,-apple-system,system-ui,sans-serif;min-height:46px;padding:0 20px;border:1px solid var(--rim-low);border-radius:999px;cursor:pointer;color:var(--ink);
+  background:linear-gradient(180deg,var(--glass-strong),var(--glass));-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  box-shadow:inset 0 1px 0 var(--rim),0 6px 16px -6px var(--drop);transition:transform .15s,box-shadow .15s,background .15s}
+button:hover{background:linear-gradient(180deg,var(--rim),var(--glass-strong))}
+button:active{transform:scale(.97);box-shadow:inset 2px 2px 6px var(--well-dark),inset -2px -2px 6px var(--well-light)}
+button:not(.ghost):not([data-id]):not([data-lang]){background:linear-gradient(180deg,color-mix(in oklab,var(--accent) 82%,var(--on-accent)),var(--accent));color:var(--on-accent);border-color:transparent;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 6px rgba(0,0,0,.12),0 10px 22px -8px color-mix(in oklab,var(--accent) 70%,transparent)}
+button:not(.ghost):not([data-id]):not([data-lang]):hover{filter:brightness(1.07)}
+
+.row{display:flex;gap:10px}
+.row input{flex:1}
+.wide{width:100%;margin-top:12px}
+.topics{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;max-height:240px;overflow-y:auto;padding:4px 4px 8px;scrollbar-width:thin;
+  -webkit-mask:linear-gradient(#000 85%,transparent);mask:linear-gradient(#000 85%,transparent)}
+.styles{max-height:none;margin-top:0;-webkit-mask:none;mask:none}
+.topics button{min-height:34px;padding:0 13px;font-weight:500;font-size:13.5px;box-shadow:inset 0 1px 0 var(--rim),0 3px 8px -4px var(--drop)}
+.topics button[aria-pressed=true],.lang button[aria-pressed=true]{background:var(--ink);color:var(--base);border-color:transparent;
+  box-shadow:inset 2px 2px 5px rgba(0,0,0,.35),inset -1px -1px 3px rgba(255,255,255,.12)}
+.count{font-size:12.5px;color:var(--muted);margin-top:6px}
+
+details#maker{margin-top:22px;border-radius:24px;padding:0 16px}
+details#maker[open]{padding-bottom:16px}
+#maker summary{cursor:pointer;font-weight:600;min-height:50px;display:flex;align-items:center;list-style:none;gap:10px}
+#maker summary::-webkit-details-marker{display:none}
+#maker summary::after{content:"+";margin-left:auto;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:400;font-size:18px;
+  box-shadow:inset 2px 2px 5px var(--well-dark),inset -2px -2px 5px var(--well-light);transition:transform .2s}
+#maker[open] summary::after{transform:rotate(45deg)}
+#maker small{font-weight:400;opacity:.8}
+#maker .label,#maker label{margin-top:14px}
+.grid5{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px}
+.grid5 label{margin:0 0 4px!important;font-weight:500;font-size:12px}
+.grid5 input{min-height:40px;padding:7px 12px;border-radius:13px}
+#maker .actions button{min-height:38px;font-size:13.5px;padding:0 14px}
+
+.lang{display:flex;justify-content:flex-end;margin-bottom:4px}
+.lang{gap:0}
+.lang button{min-height:32px;padding:0 13px;font-size:12.5px;letter-spacing:.04em}
+.lang button:first-child{border-radius:999px 0 0 999px}.lang button:last-child{border-radius:0 999px 999px 0;border-left:0}
+
+.status{font-size:13.5px;color:var(--muted);min-height:21px;margin-top:10px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+
+/* the card is deliberately not glass: a flat, square, printed object with a hard shadow */
+.poster{position:sticky;top:24px;border-radius:0;padding:0;background:#fff;--hard:light-dark(#0d0d0d,#f3f1ff);border:3px solid var(--hard);box-shadow:14px 14px 0 var(--hard)}
+.poster canvas{display:block;width:100%;height:auto;border-radius:0}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}.poster{position:static}}
+@media(prefers-reduced-motion:no-preference){.poster{transition:transform .12s,box-shadow .12s}.poster.flip{transform:translate(4px,4px);box-shadow:10px 10px 0 var(--hard)}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass,main>section:first-child,details#maker{background:var(--glass-strong)}}
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <div class="lang" id="lang" role="group" aria-label="Language / Taal">
+      <button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="nl" lang="nl">NL</button>
+    </div>
+    <h1 data-t="h1">nameslop</h1>
+
+    <label for="q" data-t="q">What's it a name for?</label>
+    <div class="row">
+      <input id="q" type="search" placeholder="Search topics" data-tp="qph" autocomplete="off">
+      <button id="shuffle" type="button" data-t="shuffle">Surprise me</button>
+    </div>
+    <button id="mix" type="button" class="ghost wide" data-t="mix">Shuffle the words</button>
+    <div class="topics" id="topics" role="group" aria-label="Topics"></div>
+    <div class="count" id="count"></div>
+
+    <details id="maker">
+      <summary data-t="maker">Make your own</summary>
+      <label for="m-topic" data-t="mtopic">It's a … generator</label>
+      <input id="m-topic" maxlength="40" placeholder="office plant" data-tp="mtopicph" autocomplete="off">
+      <span class="label" data-t="mmonth">Birth month <small>(first word)</small></span>
+      <div class="grid5" id="m-month"></div>
+      <label for="m-day" data-t="mday">Birth day <small>(one per line, 32 of them)</small></label>
+      <textarea id="m-day" rows="8" spellcheck="false"></textarea>
+      <div class="count" id="m-daycount"></div>
+      <span class="label" data-t="mletter">First letter of first name <small>(last word)</small></span>
+      <div class="grid5" id="m-letter"></div>
+      <div class="actions">
+        <button id="m-from" type="button" class="ghost" data-t="from">Start from this card</button>
+        <button id="m-fill" type="button" class="ghost" data-t="fill">Fill blanks randomly</button>
+        <button id="m-clear" type="button" class="ghost" data-t="clear">Clear</button>
+      </div>
+      <div class="count" data-t="lives">Your card lives in the link: copy it to share it.</div>
+    </details>
+
+    <span class="label" data-t="style">Style</span>
+    <div class="row styles-row">
+      <div class="topics styles" id="styles" role="group" aria-label="Card style"></div>
+    </div>
+
+    <div class="actions">
+      <button id="save" type="button" data-t="save">Save image</button>
+      <button id="copyimg" type="button" class="ghost" data-t="copyimg">Copy image</button>
+      <button id="copylink" type="button" class="ghost" data-t="copylink">Copy link</button>
+    </div>
+    <div class="status" id="status" role="status"></div>
+  </section>
+
+  <section class="poster" id="poster"><canvas id="c" width="1600" height="1930" aria-label="Name generator chart"></canvas></section>
+</main>
+
+<script>
+{
+const LETTERS = ['a-e', 'f-j', 'k-o', 'p-t', 'u-z'];
+/* each language has its own word lists (not translations) and its own interface */
+const I18N = {
+  en: {
+    file: 'sets.json', first: 'agency-name', months: ['Jan - Mar', 'Apr - Jun', 'Jul - Aug', 'Sep - Oct', 'Nov - Dec'],
+    h1: 'nameslop', q: "What's it a name for?", qph: 'Search topics', shuffle: 'Surprise me', mix: 'Shuffle the words',
+    maker: 'Make your own', mtopic: "It's a … generator", mtopicph: 'office plant',
+    mmonth: 'Birth month <small>(first word)</small>', mday: 'Birth day <small>(one per line, 32 of them)</small>', mletter: 'First letter of first name <small>(last word)</small>',
+    from: 'Start from this card', fill: 'Fill blanks randomly', clear: 'Clear', lives: 'Your card lives in the link: copy it to share it.',
+    style: 'Style', save: 'Save image', copyimg: 'Copy image', copylink: 'Copy link',
+    title: (t) => `${t} generator`, hMonth: 'birth month', hDay: 'birth day', hLetter: 'first letter of first name', something: 'something',
+    topics: (n, of) => (of == null ? `${n} topics` : `${n} of ${of} topics`), days: (n, extra) => `${n} of 32 days filled` + (extra ? ' (extra lines are ignored)' : ''),
+    shuffled: 'shuffled', chart: 'chart', linkOk: 'Link copied.', linkNo: 'Copying was blocked by the browser.', imgOk: 'Image copied.', imgNo: 'Copying images is blocked here. Use Save image.',
+    loadNo: 'Could not load the topics. Serve this folder over http, not as a file.',
+    styles: {},
+  },
+  nl: {
+    file: 'sets-nl.json', first: 'kattennaam', months: ['jan - mrt', 'apr - jun', 'jul - aug', 'sep - okt', 'nov - dec'],
+    h1: 'nameslop', q: 'Waar is het een naam voor?', qph: 'Zoek onderwerpen', shuffle: 'Verras me', mix: 'Hussel de woorden',
+    maker: 'Maak je eigen', mtopic: 'Het is een …-generator', mtopicph: 'kamerplant',
+    mmonth: 'Geboortemaand <small>(eerste woord)</small>', mday: 'Geboortedag <small>(één per regel, 32 stuks)</small>', mletter: 'Eerste letter van je voornaam <small>(laatste woord)</small>',
+    from: 'Begin met deze kaart', fill: 'Vul de rest willekeurig', clear: 'Wissen', lives: 'Je kaart zit in de link: kopieer hem om te delen.',
+    style: 'Stijl', save: 'Afbeelding opslaan', copyimg: 'Kopieer afbeelding', copylink: 'Kopieer link',
+    title: (t) => `${t}-generator`, hMonth: 'geboortemaand', hDay: 'geboortedag', hLetter: 'eerste letter van je voornaam', something: 'iets',
+    topics: (n, of) => (of == null ? `${n} onderwerpen` : `${n} van ${of} onderwerpen`), days: (n, extra) => `${n} van 32 dagen ingevuld` + (extra ? ' (extra regels tellen niet mee)' : ''),
+    shuffled: 'gehusseld', chart: 'kaart', linkOk: 'Link gekopieerd.', linkNo: 'De browser blokkeert kopiëren.', imgOk: 'Afbeelding gekopieerd.', imgNo: 'Afbeeldingen kopiëren lukt hier niet. Gebruik Afbeelding opslaan.',
+    loadNo: 'De onderwerpen konden niet laden. Open deze map via http, niet als bestand.',
+    styles: { classic: 'Klassiek', notes: 'Notitie-app', bubblegum: 'Kauwgom', newspaper: 'Krant', chalk: 'Schoolbord', gig: 'Gigposter' },
+  },
+};
+let lang = 'en', L = I18N.en, MONTHS = L.months;
+const cache = {};
+const loadSets = (l) => (cache[l] ||= fetch(I18N[l].file).then((r) => { if (!r.ok) throw r; return r.json(); }).catch((e) => { delete cache[l]; throw e; }));
+
+const $ = (id) => document.getElementById(id);
+const cv = $('c'), g = cv.getContext('2d');
+const status = (t) => { $('status').textContent = t; };
+let sets = [], set = null;
+
+/* ---------------------------------------------------------------- card styles */
+// head = title, section headings and the month words; body = everything else
+const STYLES = [
+  { id: 'classic', name: 'Classic', bg: '#fff', ink: '#111', line: '#111', head: ['Arimo', 700], body: ['Arimo', 400], lw: 3 },
+  { id: 'notes', name: 'Notes app', bg: '#fbf8ef', ink: '#1c1c1e', title: '#d99a00', line: '#cfc7b2', head: ['Inter', 700], body: ['Inter', 400], lw: 2, radius: 18 },
+  { id: 'bubblegum', name: 'Bubblegum', bg: ['#ffb8e8', '#b9a8ff'], ink: '#3b0f63', line: '#3b0f63', fill: 'rgba(255,255,255,.55)', head: ['Fredoka', 700], body: ['Fredoka', 500], lw: 5, radius: 30 },
+  { id: 'terminal', name: 'Terminal', bg: '#0b0c0b', ink: '#c6ff00', line: '#c6ff00', head: ['Space Mono', 700], body: ['Space Mono', 400], lw: 3, dash: [14, 10], upper: true, titleFmt: (t) => `> ${t}_` },
+  { id: 'newspaper', name: 'Newspaper', bg: '#f1e9d4', ink: '#1d1a14', line: '#1d1a14', head: ['Playfair Display', 900], body: ['Old Standard TT', 400], lw: 2, rules: true },
+  { id: 'chalk', name: 'Chalkboard', bg: '#23392d', ink: '#f2f0e4', line: 'rgba(242,240,228,.75)', head: ['Permanent Marker', 400], body: ['Caveat', 600], bodyScale: 1.25, lw: 3, tilt: true },
+  { id: 'comic', name: 'Comic Sans', bg: '#fff', ink: '#1b2a9e', title: '#e3197d', line: '#1b2a9e', fill: '#fff6a6', head: ['Comic Sans MS', 700], body: ['Comic Sans MS', 400], fallback: '"Comic Neue", "Chalkboard SE"', lw: 4, radius: 14 },
+  { id: 'gig', name: 'Gig poster', bg: '#ff3b1f', ink: '#111', title: '#fff3e0', line: '#111', fill: '#fff3e0', head: ['Archivo Black', 400], body: ['Arimo', 700], lw: 6, upper: true },
+];
+let st = STYLES[0];
+
+const F = (role, px) => { const [fam, w] = st[role]; return `${w} ${role === 'body' ? Math.round(px * (st.bodyScale || 1)) : px}px "${fam}", ${st.fallback ? st.fallback + ', ' : ''}Arial, Helvetica, sans-serif`; };
+function fit(text, role, px, maxW) { g.font = F(role, px); while (g.measureText(text).width > maxW && px > 10) { px -= 1; g.font = F(role, px); } return px; }
+const up = (t) => (st.upper ? t.toUpperCase() : t);
+
+function heading(text, y) {
+  text = up(text);
+  g.fillStyle = st.ink; g.textAlign = 'left';
+  g.font = F('head', fit(text, 'head', 60, 1500)); g.fillText(text, 48, y);
+}
+function box(x, y, w, h) {
+  g.beginPath();
+  if (st.radius) g.roundRect(x, y, w, h, st.radius); else g.rect(x, y, w, h);
+  if (st.fill) { g.fillStyle = st.fill; g.fill(); }
+  g.stroke();
+}
+function boxRow(y, h, labels, words, role, wordPx) {
+  const L = 48, R = 1552, W = R - L;
+  box(L, y, W, h);
+  // column widths follow the words, like the original
+  const need = words.map((w, i) => { g.font = F(role, wordPx); const a = g.measureText(w).width; g.font = F('body', 38); return Math.max(a, g.measureText(labels[i]).width) + 40; });
+  const sum = need.reduce((a, b) => a + b, 0);
+  let x = L;
+  words.forEach((w, i) => {
+    const cw = (need[i] / sum) * W;
+    g.fillStyle = st.ink; g.textAlign = 'center';
+    g.font = F('body', 38); g.fillText(labels[i], x + cw / 2, y + 50);
+    const px = fit(w, role, wordPx, cw - 20);
+    g.font = F(role, px); g.fillText(w, x + cw / 2, y + h - 22);
+    if (i) { g.beginPath(); g.moveTo(x, y + (st.radius ? 6 : 0)); g.lineTo(x, y + h - (st.radius ? 6 : 0)); g.stroke(); }
+    x += cw;
+  });
+}
+
+function draw() {
+  if (!set) return;
+  const title = (st.titleFmt || ((t) => t))(up(L.title(set.topic)));
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  if (Array.isArray(st.bg)) { const gr = g.createLinearGradient(0, 0, cv.width, cv.height); gr.addColorStop(0, st.bg[0]); gr.addColorStop(1, st.bg[1]); g.fillStyle = gr; }
+  else g.fillStyle = st.bg;
+  g.fillRect(0, 0, cv.width, cv.height);
+  if (st.tilt) { g.translate(cv.width / 2, cv.height / 2); g.rotate(-0.006); g.translate(-cv.width / 2, -cv.height / 2); }
+  g.strokeStyle = st.line; g.lineWidth = st.lw; g.setLineDash(st.dash || []); g.textBaseline = 'alphabetic';
+
+  g.fillStyle = st.title || st.ink; g.textAlign = 'left';
+  g.font = F('head', fit(title, 'head', 104, 1480)); g.fillText(title, 72, 140);
+  if (st.rules) { g.fillStyle = st.ink; g.fillRect(48, 186, 1504, 6); g.fillRect(48, 200, 1504, 2); }
+
+  heading(L.hMonth, 352);
+  boxRow(382, 156, MONTHS, set.month, 'head', 56);
+
+  heading(L.hDay, 656);
+  const perCol = 11, colX = [52, 584, 1084], top = 728, step = 73.5;
+  set.day.forEach((w, i) => {
+    const x = colX[Math.floor(i / perCol)], y = top + (i % perCol) * step;
+    g.fillStyle = st.ink; g.textAlign = 'left';
+    g.font = F('body', 40); g.fillText(String(i + 1).padStart(2, '0'), x, y);
+    const px = fit(w, 'body', 42, 360); g.font = F('body', px); g.fillText(w, x + 92, y);
+  });
+
+  heading(L.hLetter, 1636);
+  boxRow(1670, 172, LETTERS, set.letter, 'body', 46);
+
+  g.setTransform(1, 0, 0, 1, 0, 0); g.setLineDash([]);
+  cv.setAttribute('aria-label', `${L.title(set.topic)}, ${L.chart}, ${styleName(st)}`);
+}
+
+// fonts arrive asynchronously; redraw once the style's faces are ready
+const fontsReady = (style) => Promise.all(['head', 'body'].map((r) => document.fonts.load(`${style[r][1]} 40px "${style[r][0]}"${style.fallback ? ', ' + style.fallback : ''}`))).catch(() => {});
+
+/* ---------------------------------------------------------------- topics */
+/* shuffle the current card's words into new slots; the seed makes it repeatable and shareable */
+function rng(seed) { return () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function shuffled(base, seed) {
+  const r = rng(seed);
+  const mixUp = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  return { ...base, month: mixUp(base.month), day: mixUp(base.day), letter: mixUp(base.letter), seed };
+}
+const newSeed = () => 1 + Math.floor(Math.random() * 1e9);
+
+/* custom cards: {t, m[5], d[32], l[5]} as base64 JSON after "c." (base64 has no "-", so "--" still splits the hash) */
+const enc = (o) => 'c.' + btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o))));
+function dec(id) { try { return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(id.slice(2)), (c) => c.charCodeAt(0)))); } catch (_) { return null; } }
+const clean = (a, n) => Array.from({ length: n }, (_, i) => String((a && a[i]) || '').trim().slice(0, 40));
+function customSet(o) {
+  if (!o || typeof o !== 'object') return null;
+  const raw = { t: String(o.t || '').trim().slice(0, 40), m: clean(o.m, 5), d: clean(o.d, 32), l: clean(o.l, 5) };
+  const dots = (a) => a.map((w) => w || '…');
+  return { id: enc(raw), topic: raw.t || L.something, month: dots(raw.m), day: dots(raw.d), letter: dots(raw.l), raw, custom: true };
+}
+
+function show(id, { push = true, style, seed = null, quiet = false } = {}) {
+  const base = (id && id.startsWith('c.') && customSet(dec(id))) || sets.find((s) => s.id === id) || sets[0];
+  if (!base) return;
+  set = seed ? shuffled(base, seed) : base;
+  if (style) st = STYLES.find((x) => x.id === style) || STYLES[0];
+  for (const b of $('topics').children) b.setAttribute('aria-pressed', b.dataset.id === set.id);
+  for (const b of $('styles').children) b.setAttribute('aria-pressed', b.dataset.id === st.id);
+  const hash = '#' + (lang === 'en' ? '' : lang + '/') + [set.id, st.id !== 'classic' && st.id, set.seed && 's' + set.seed].filter(Boolean).join('--');
+  if (push && location.hash !== hash) history.replaceState(null, '', hash);
+  document.title = `${L.title(set.topic)}${set.seed ? ` (${L.shuffled})` : ''} · ${L.h1}`;
+  if (!quiet) { $('poster').classList.add('flip'); setTimeout(() => $('poster').classList.remove('flip'), 150); }
+  draw();
+  fontsReady(st).then(draw);
+}
+function langFromHash() {
+  const h = location.hash.slice(1);
+  if (!h) return /^nl\b/i.test(navigator.language || '') ? 'nl' : 'en';
+  return h.startsWith('nl/') ? 'nl' : 'en';
+}
+const fromHash = (opts) => {
+  const [id, ...rest] = location.hash.slice(1).replace(/^nl\//, '').split('--');
+  const style = rest.find((p) => STYLES.some((x) => x.id === p)) || 'classic';
+  const seed = +((rest.find((p) => /^s\d+$/.test(p)) || '').slice(1)) || null;
+  show(id || L.first, { ...opts, style, seed });
+};
+/* ---------------------------------------------------------------- make your own */
+const mk = (box, labels, prefix) => $(box).replaceChildren(...labels.map((l, i) => {
+  const d = document.createElement('div');
+  d.innerHTML = `<label for="${prefix}${i}"></label><input id="${prefix}${i}" maxlength="40" autocomplete="off">`;
+  d.querySelector('label').textContent = l;
+  return d;
+}));
+mk('m-letter', LETTERS, 'm-l');
+const field = (p, i) => $(`${p}${i}`);
+function readMaker() {
+  return {
+    t: $('m-topic').value,
+    m: MONTHS.map((_, i) => field('m-m', i).value),
+    d: $('m-day').value.split('\n').slice(0, 32),
+    l: LETTERS.map((_, i) => field('m-l', i).value),
+  };
+}
+function fillMaker(o) {
+  $('m-topic').value = o.t || '';
+  o.m.forEach((w, i) => { field('m-m', i).value = w; });
+  o.l.forEach((w, i) => { field('m-l', i).value = w; });
+  const d = [...o.d]; while (d.length && !d[d.length - 1]) d.pop();
+  $('m-day').value = d.join('\n');
+  dayCount();
+}
+function dayCount() {
+  const n = $('m-day').value.split('\n').filter((w) => w.trim()).length;
+  $('m-daycount').textContent = L.days(Math.min(n, 32), n > 32);
+}
+const applyMaker = () => { dayCount(); show(enc(readMaker()), { quiet: true }); };
+$('maker').addEventListener('input', applyMaker);
+$('m-from').addEventListener('click', () => {
+  fillMaker(set.custom ? set.raw : { t: set.topic, m: set.month, d: set.day, l: set.letter });
+  applyMaker();
+});
+$('m-clear').addEventListener('click', () => { fillMaker({ t: '', m: clean([], 5), d: [], l: clean([], 5) }); applyMaker(); $('m-topic').focus(); });
+$('m-fill').addEventListener('click', () => {
+  const o = readMaker(), any = () => sets[Math.floor(Math.random() * sets.length)];
+  o.m = o.m.map((w, i) => w.trim() || any().month[i]);
+  o.l = o.l.map((w, i) => w.trim() || any().letter[i]);
+  const d = clean(o.d, 32);
+  o.d = d.map((w) => { if (w) return w; let x; do { x = any().day[Math.floor(Math.random() * 32)]; } while (d.includes(x)); d.push(x); return x; });
+  if (!o.t.trim()) o.t = any().topic;
+  fillMaker(o); applyMaker();
+});
+
+$('styles').replaceChildren(...STYLES.map((x) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.id = x.id; b.textContent = x.name; return b; }));
+const styleName = (x) => L.styles[x.id] || x.name;
+$('styles').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) show(set.id, { style: b.dataset.id, seed: set.seed }); });
+function listTopics() {
+  const q = $('q').value.trim().toLowerCase();
+  const hits = sets.filter((s) => !q || s.topic.toLowerCase().includes(q));
+  $('topics').replaceChildren(...hits.map((s) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.dataset.id = s.id; b.textContent = s.topic;
+    b.setAttribute('aria-pressed', set && s.id === set.id);
+    return b;
+  }));
+  $('count').textContent = q ? L.topics(hits.length, sets.length) : L.topics(sets.length);
+}
+
+$('topics').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) show(b.dataset.id); });
+$('q').addEventListener('input', listTopics);
+$('q').addEventListener('keydown', (e) => { if (e.key === 'Enter') { const b = $('topics').querySelector('button'); if (b) show(b.dataset.id); } });
+$('mix').addEventListener('click', () => show(set.id, { seed: newSeed() }));
+$('shuffle').addEventListener('click', () => {
+  const pool = sets.filter((s) => s.id !== set.id);
+  show(pool[Math.floor(Math.random() * pool.length)].id);
+  const b = $('topics').querySelector('[aria-pressed=true]'); if (b) b.scrollIntoView({ block: 'nearest' });
+});
+addEventListener('hashchange', () => { if (langFromHash() !== lang) setLang(langFromHash(), { fromLink: true }); else fromHash({ push: false }); });
+
+/* ---------------------------------------------------------------- getting the image out */
+const fileName = () => `${set.topic.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'my'}-generator${st.id === 'classic' ? '' : '-' + st.id}${set.seed ? '-shuffled' : ''}.png`;
+$('save').addEventListener('click', () => cv.toBlob((blob) => {
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: fileName() });
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}, 'image/png'));
+$('copylink').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(location.href); status(L.linkOk); } catch (_) { status(L.linkNo); }
+});
+$('copyimg').addEventListener('click', async () => {
+  try {
+    const blob = await new Promise((r) => cv.toBlob(r, 'image/png'));
+    await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+    status(L.imgOk);
+  } catch (_) { status(L.imgNo); }
+});
+
+/* ---------------------------------------------------------------- start */
+/* switch the interface and the word lists; a custom card stays, a ready-made one becomes that language's first topic */
+function setLang(l, { fromLink = false } = {}) {
+  lang = I18N[l] ? l : 'en'; L = I18N[lang]; MONTHS = L.months;
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-t]').forEach((el) => { el.innerHTML = L[el.dataset.t]; });
+  document.querySelectorAll('[data-tp]').forEach((el) => { el.placeholder = L[el.dataset.tp]; });
+  for (const b of $('lang').children) b.setAttribute('aria-pressed', b.dataset.lang === lang);
+  for (const b of $('styles').children) b.textContent = styleName(STYLES.find((x) => x.id === b.dataset.id));
+  mk('m-month', MONTHS, 'm-m'); dayCount();
+  status('');
+  return loadSets(lang).then((data) => {
+    sets = data; $('q').value = ''; listTopics();
+    if (fromLink || !set) fromHash({ push: false });
+    else show(set.custom ? enc(set.raw) : L.first, { style: st.id, quiet: true });
+    if (set.custom) { $('maker').open = true; fillMaker(set.raw); }
+  }).catch(() => status(L.loadNo));
+}
+$('lang').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && b.dataset.lang !== lang) setLang(b.dataset.lang); });
+
+setLang(langFromHash(), { fromLink: true }).then(() => Promise.all(STYLES.map(fontsReady)).then(draw));
+}
+</script>
+</body>
+</html>
