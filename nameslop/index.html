@@ -65,7 +65,9 @@ button:not(.ghost):not([data-id]):not([data-lang]):hover{filter:brightness(1.07)
 
 .row{display:flex;gap:10px}
 .row input{flex:1}
-.search{margin-top:18px}
+.search{margin-top:0}
+.tpls button{min-height:38px;font-weight:600}
+.tpls button[aria-pressed=true]{background:var(--ink);color:var(--base);border-color:transparent}
 .wide{width:100%;margin-top:12px}
 .topics{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;max-height:240px;overflow-y:auto;padding:4px 4px 8px;scrollbar-width:thin;
   -webkit-mask:linear-gradient(#000 85%,transparent);mask:linear-gradient(#000 85%,transparent)}
@@ -87,6 +89,7 @@ details#maker[open]{padding-bottom:16px}
 .grid5{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px}
 .grid5 label{margin:0 0 4px!important;font-weight:500;font-size:12px}
 .grid5 input{min-height:40px;padding:7px 12px;border-radius:13px}
+.grid5.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 #maker .actions button{min-height:38px;font-size:13.5px;padding:0 14px}
 
 .lang{display:flex;justify-content:flex-end;margin-bottom:4px}
@@ -105,7 +108,12 @@ details#maker[open]{padding-bottom:16px}
 /* the card is deliberately not glass: a flat, square, printed object with a hard shadow */
 .poster{position:sticky;top:24px;border-radius:0;padding:0;background:#fff;--hard:light-dark(#0d0d0d,#f3f1ff);border:3px solid var(--hard);box-shadow:14px 14px 0 var(--hard)}
 .poster canvas{display:block;width:100%;height:auto;border-radius:0}
-@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}.poster{position:static}}
+/* phones: the finished card shows first, then slides down as the controls come in */
+.opening main>section:first-child{display:none}
+.opening .poster{margin-top:max(8px,calc((100svh - 56px - min(100vw - 40px,1240px) * 1.206) / 2))}
+.revealing main>section:first-child{animation:panel-in .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes panel-in{from{opacity:0;transform:translateY(-24px)}}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}.poster{position:relative}}
 @media(prefers-reduced-motion:no-preference){.poster{transition:transform .12s,box-shadow .12s}.poster.flip{transform:translate(4px,4px);box-shadow:10px 10px 0 var(--hard)}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass,main>section:first-child,details#maker{background:var(--glass-strong)}}
 </style>
@@ -118,18 +126,21 @@ details#maker[open]{padding-bottom:16px}
     </div>
     <h1 data-t="h1">nameslop</h1>
 
+    <span class="label" data-t="tplh">Template</span>
+    <div class="topics styles tpls" id="tpls" role="group" aria-label="Template"></div>
+    <span class="label" data-t="topich">Topic</span>
     <div class="row search">
       <input id="q" type="search" placeholder="Search topics" data-tp="qph" autocomplete="off">
       <button id="shuffle" type="button" data-t="shuffle">Surprise me</button>
     </div>
     <button id="mix" type="button" class="ghost wide" data-t="mix">Shuffle the words</button>
     <div class="topics" id="topics" role="group" aria-label="Topics"></div>
-    <div class="count" id="count"></div>
 
     <details id="maker">
       <summary data-t="maker">Make your own</summary>
       <label for="m-topic" data-t="mtopic">It's a … generator</label>
       <input id="m-topic" maxlength="40" placeholder="office plant" data-tp="mtopicph" autocomplete="off">
+      <div id="m-bday">
       <span class="label" data-t="mmonth">Birth month <small>(first word)</small></span>
       <div class="grid5" id="m-month"></div>
       <label for="m-day" data-t="mday">Birth day <small>(one per line, 32 of them)</small></label>
@@ -137,6 +148,8 @@ details#maker[open]{padding-bottom:16px}
       <div class="count" id="m-daycount"></div>
       <span class="label" data-t="mletter">First letter of first name <small>(last word)</small></span>
       <div class="grid5" id="m-letter"></div>
+      </div>
+      <div id="m-tpl"></div>
       <div class="actions">
         <button id="m-from" type="button" class="ghost" data-t="from">Start from this card</button>
         <button id="m-fill" type="button" class="ghost" data-t="fill">Fill blanks randomly</button>
@@ -158,20 +171,42 @@ details#maker[open]{padding-bottom:16px}
     <div class="status" id="status" role="status"></div>
   </section>
 
-  <section class="poster" id="poster"><canvas id="c" width="1600" height="1930" aria-label="Name generator chart"></canvas></section>
+  <section class="poster" id="poster"><canvas id="c" width="1600" height="1930" aria-label="Name generator chart"></canvas>
+  </section>
 </main>
 <div id="viewer" role="dialog" aria-modal="true" aria-labelledby="viewer-hint"><img alt=""><p id="viewer-hint"></p><button type="button" id="viewer-close" class="ghost"></button></div>
 
 <script>
 {
 const LETTERS = ['a-e', 'f-j', 'k-o', 'p-t', 'u-z'];
+/* card templates: which inputs a card asks for. Birthday (month, day, letter) is the original; the rest are rows of their own */
+const AX = {
+  zodiac: { h: { en: 'star sign', nl: 'sterrenbeeld' }, labels: {
+    en: ['♈ Aries', '♉ Taurus', '♊ Gemini', '♋ Cancer', '♌ Leo', '♍ Virgo', '♎ Libra', '♏ Scorpio', '♐ Sagittarius', '♑ Capricorn', '♒ Aquarius', '♓ Pisces'],
+    nl: ['♈ Ram', '♉ Stier', '♊ Tweelingen', '♋ Kreeft', '♌ Leeuw', '♍ Maagd', '♎ Weegschaal', '♏ Schorpioen', '♐ Boogschutter', '♑ Steenbok', '♒ Waterman', '♓ Vissen'] } },
+  letter: { h: null, labels: LETTERS },
+  shirt: { h: { en: 'colour of your shirt', nl: 'kleur van je shirt' }, labels: {
+    en: ['black', 'white', 'grey', 'blue', 'red', 'green', 'yellow / orange', 'pink / purple'],
+    nl: ['zwart', 'wit', 'grijs', 'blauw', 'rood', 'groen', 'geel / oranje', 'roze / paars'] } },
+  digit: { h: { en: 'last digit of your phone number', nl: 'laatste cijfer van je telefoonnummer' }, labels: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'] },
+  food: { h: { en: 'last thing you ate', nl: 'het laatste wat je at' }, labels: {
+    en: ['bread', 'fruit or veg', 'crisps', 'sweets', 'pasta or rice', 'meat or fish', 'cheese', 'only coffee'],
+    nl: ['brood', 'fruit of groente', 'chips', 'snoep', 'pasta of rijst', 'vlees of vis', 'kaas', 'alleen koffie'] } },
+  battery: { h: { en: 'your battery right now', nl: 'je batterij nu' }, labels: ['0–20%', '21–40%', '41–60%', '61–80%', '81–100%'] },
+  time: { h: { en: 'the time right now', nl: 'hoe laat het nu is' }, labels: ['00–04', '04–08', '08–12', '12–16', '16–20', '20–24'] },
+  emoji: { h: { en: 'the last emoji you sent', nl: 'je laatst verstuurde emoji' }, labels: ['😂', '😭', '❤️', '👍', '🙏', '💀', '🔥', '🥲'] },
+  emojis: { h: { en: 'the last emoji you used', nl: 'je laatst gebruikte emoji' }, labels: ['😂', '😭', '❤️', '👍', '🙏', '💀', '🔥', '🥲', '🥺', '✨', '😅', '🫠'] },
+};
+const TPL = { zodiac: ['zodiac', 'letter'], shirt: ['shirt', 'digit'], snack: ['food', 'battery'], now: ['time', 'emoji'], emoji: ['emojis', 'letter'] };
+const TPL_ORDER = ['birthday', 'zodiac', 'emoji', 'shirt', 'snack', 'now'];
+const tplOf = (s) => (s && s.tpl) || 'birthday';
 /* each language has its own word lists (not translations) and its own interface */
 const I18N = {
   en: {
     file: 'sets.json', first: 'name-generator', months: ['Jan - Mar', 'Apr - Jun', 'Jul - Aug', 'Sep - Oct', 'Nov - Dec'],
     h1: 'nameslop', q: "What's it a name for?", qph: 'Search topics', shuffle: 'Surprise me', mix: 'Shuffle the words',
     maker: 'Make your own', mtopic: "It's a … generator", mtopicph: 'office plant',
-    mmonth: 'Birth month <small>(first word)</small>', mday: 'Birth day <small>(one per line, 32 of them)</small>', mletter: 'First letter of first name <small>(last word)</small>',
+    mmonth: 'Birth month <small>(first word)</small>', mday: 'Birth day <small>(one per line, 32 of them)</small>', mletter: 'First letter of first name <small>(last word)</small>', mfirst: 'first word', mlast: 'last word',
     from: 'Start from this card', fill: 'Fill blanks randomly', clear: 'Clear', lives: 'Your card lives in the link: copy it to share it.',
     style: 'Style', save: 'Save image', saveMobile: 'Save or share', hold: 'Press and hold the image to save it.', close: 'Close', copyimg: 'Copy image', copylink: 'Copy link',
     title: (t) => `${t} generator`, hMonth: 'birth month', hDay: 'birth day', hLetter: 'first letter of first name', something: 'something',
@@ -179,18 +214,20 @@ const I18N = {
     shuffled: 'shuffled', chart: 'chart', linkOk: 'Link copied.', linkNo: 'Copying was blocked by the browser.', imgOk: 'Image copied.', imgNo: 'Copying images is blocked here. Use Save image.',
     loadNo: 'Could not load the topics. Serve this folder over http, not as a file.',
     styles: {},
+    tplh: 'Template', topich: 'Topic', tpls: { birthday: '🎂 Birthday', zodiac: '♈ Star sign', emoji: '🫠 Emoji', shirt: '👕 Shirt', snack: '🥪 Snack', now: '🕒 Right now' },
   },
   nl: {
     file: 'sets-nl.json', first: 'naamgenerator', months: ['jan - mrt', 'apr - jun', 'jul - aug', 'sep - okt', 'nov - dec'],
     h1: 'nameslop', q: 'Waar is het een naam voor?', qph: 'Zoek onderwerpen', shuffle: 'Verras me', mix: 'Hussel de woorden',
     maker: 'Maak je eigen', mtopic: 'Het is een …-generator', mtopicph: 'kamerplant',
-    mmonth: 'Geboortemaand <small>(eerste woord)</small>', mday: 'Geboortedag <small>(één per regel, 32 stuks)</small>', mletter: 'Eerste letter van je voornaam <small>(laatste woord)</small>',
+    mmonth: 'Geboortemaand <small>(eerste woord)</small>', mday: 'Geboortedag <small>(één per regel, 32 stuks)</small>', mletter: 'Eerste letter van je voornaam <small>(laatste woord)</small>', mfirst: 'eerste woord', mlast: 'laatste woord',
     from: 'Begin met deze kaart', fill: 'Vul de rest willekeurig', clear: 'Wissen', lives: 'Je kaart zit in de link: kopieer hem om te delen.',
     style: 'Stijl', save: 'Afbeelding opslaan', saveMobile: 'Bewaar of deel', hold: 'Houd de afbeelding ingedrukt om hem te bewaren.', close: 'Sluiten', copyimg: 'Kopieer afbeelding', copylink: 'Kopieer link',
     title: (t) => `${t}-generator`, hMonth: 'geboortemaand', hDay: 'geboortedag', hLetter: 'eerste letter van je voornaam', something: 'iets',
     topics: (n, of) => (of == null ? `${n} onderwerpen` : `${n} van ${of} onderwerpen`), days: (n, extra) => `${n} van 32 dagen ingevuld` + (extra ? ' (extra regels tellen niet mee)' : ''),
     shuffled: 'gehusseld', chart: 'kaart', linkOk: 'Link gekopieerd.', linkNo: 'De browser blokkeert kopiëren.', imgOk: 'Afbeelding gekopieerd.', imgNo: 'Afbeeldingen kopiëren lukt hier niet. Gebruik Afbeelding opslaan.',
     loadNo: 'De onderwerpen konden niet laden. Open deze map via http, niet als bestand.',
+    tplh: 'Sjabloon', topich: 'Onderwerp', tpls: { birthday: '🎂 Verjaardag', zodiac: '♈ Sterrenbeeld', emoji: '🫠 Emoji', shirt: '👕 Shirt', snack: '🥪 Snack', now: '🕒 Nu' },
     styles: { classic: 'Klassiek', notes: 'Notitie-app', bubblegum: 'Kauwgom', newspaper: 'Krant', chalk: 'Schoolbord', gig: 'Gigposter' },
   },
 };
@@ -264,6 +301,19 @@ function draw() {
   g.font = F('head', fit(title, 'head', 104, 1480)); g.fillText(title, 72, 140);
   if (st.rules) { g.fillStyle = st.ink; g.fillRect(48, 186, 1504, 6); g.fillRect(48, 200, 1504, 2); }
 
+  if (set.w) drawRows(TPL[set.tpl].map((k, i) => ({
+    head: AX[k].h ? AX[k].h[lang] : L.hLetter,
+    labels: Array.isArray(AX[k].labels) ? AX[k].labels : AX[k].labels[lang],
+    words: set.w[i], role: i ? 'body' : 'head',
+  })));
+  else drawBirthday();
+
+  g.setTransform(1, 0, 0, 1, 0, 0); g.setLineDash([]);
+  cv.setAttribute('aria-label', `${L.title(set.topic)}, ${L.chart}, ${styleName(st)}`);
+}
+
+/* the original layout: month row, 32 numbered days, letter row */
+function drawBirthday() {
   heading(L.hMonth, 352);
   boxRow(382, 156, MONTHS, set.month, 'head', 56);
 
@@ -278,9 +328,38 @@ function draw() {
 
   heading(L.hLetter, 1636);
   boxRow(1670, 172, LETTERS, set.letter, 'body', 46);
+}
 
-  g.setTransform(1, 0, 0, 1, 0, 0); g.setLineDash([]);
-  cv.setAttribute('aria-label', `${L.title(set.topic)}, ${L.chart}, ${styleName(st)}`);
+/* template layout: up to six options become a boxed row, more become a two-column list; rows are centred on the card */
+function drawRows(rows) {
+  const parts = rows.map((r) => {
+    if (r.words.length <= 6) {
+      // a boxed row, unless its words would have to shrink a lot: then it becomes a list too
+      const px = r.role === 'head' ? 62 : 54;
+      const need = r.words.reduce((a, w, i) => { g.font = F(r.role, px); const ww = g.measureText(w).width; g.font = F('body', 38); return a + Math.max(ww, g.measureText(r.labels[i]).width) + 40; }, 0);
+      if (need * 0.74 <= 1504) return { ...r, kind: 'row', hh: 60 + 30 + 196 };
+    }
+    const per = Math.ceil(r.words.length / 2), step = per <= 4 ? 160 : per <= 5 ? 150 : 132;
+    return { ...r, kind: 'list', per, step, hh: 60 + 40 + per * step };
+  });
+  const top = 250, bottom = 1880, used = parts.reduce((a, p) => a + p.hh, 0);
+  const gap = Math.max(40, Math.min(200, (bottom - top - used) / (parts.length + 1)));
+  let y = top + (bottom - top - used - gap * (parts.length - 1)) / 2;
+  for (const p of parts) {
+    heading(p.head, y + 60);
+    if (p.kind === 'row') boxRow(y + 90, 196, p.labels, p.words, p.role, p.role === 'head' ? 62 : 54);
+    else {
+      // label on top, the word underneath: the word gets the full column
+      const colW = 752, big = p.step >= 150 ? 64 : 58;
+      p.words.forEach((w, i) => {
+        const x = 52 + Math.floor(i / p.per) * colW, yy = y + 100 + 34 + (i % p.per) * p.step;
+        g.fillStyle = st.ink; g.textAlign = 'left';
+        g.font = F('body', /\p{L}|\d/u.test(p.labels[i]) ? 34 : 44); g.fillText(p.labels[i], x, yy);
+        const px = fit(w, p.role, big, colW - 60); g.font = F(p.role, px); g.fillText(w, x, yy + big + 6);
+      });
+    }
+    y += p.hh + gap;
+  }
 }
 
 // fonts arrive asynchronously; redraw once the style's faces are ready
@@ -292,6 +371,7 @@ function rng(seed) { return () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; l
 function shuffled(base, seed) {
   const r = rng(seed);
   const mixUp = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  if (base.w) return { ...base, w: base.w.map(mixUp), seed };
   return { ...base, month: mixUp(base.month), day: mixUp(base.day), letter: mixUp(base.letter), seed };
 }
 const newSeed = () => 1 + Math.floor(Math.random() * 1e9);
@@ -302,8 +382,12 @@ function dec(id) { try { return JSON.parse(new TextDecoder().decode(Uint8Array.f
 const clean = (a, n) => Array.from({ length: n }, (_, i) => String((a && a[i]) || '').trim().slice(0, 40));
 function customSet(o) {
   if (!o || typeof o !== 'object') return null;
-  const raw = { t: String(o.t || '').trim().slice(0, 40), m: clean(o.m, 5), d: clean(o.d, 32), l: clean(o.l, 5) };
   const dots = (a) => a.map((w) => w || '…');
+  if (o.k && TPL[o.k]) {
+    const raw = { t: String(o.t || '').trim().slice(0, 40), k: o.k, w: TPL[o.k].map((ax, i) => clean(o.w && o.w[i], axLabels(ax).length)) };
+    return { id: enc(raw), topic: raw.t || L.something, tpl: o.k, w: raw.w.map(dots), raw, custom: true };
+  }
+  const raw = { t: String(o.t || '').trim().slice(0, 40), m: clean(o.m, 5), d: clean(o.d, 32), l: clean(o.l, 5) };
   return { id: enc(raw), topic: raw.t || L.something, month: dots(raw.m), day: dots(raw.d), letter: dots(raw.l), raw, custom: true };
 }
 
@@ -311,6 +395,7 @@ function show(id, { push = true, style, seed = null, quiet = false } = {}) {
   const base = (id && id.startsWith('c.') && customSet(dec(id))) || sets.find((s) => s.id === id) || sets[0];
   if (!base) return;
   set = seed ? shuffled(base, seed) : base;
+  if (tplOf(set) !== shownTpl) { $('q').value = ''; listTopics(); if (!set.custom && makerTpl !== tplOf(set)) fillMaker(emptyMaker(tplOf(set))); }
   if (style) st = STYLES.find((x) => x.id === style) || STYLES[0];
   for (const b of $('topics').children) b.setAttribute('aria-pressed', b.dataset.id === set.id);
   for (const b of $('styles').children) b.setAttribute('aria-pressed', b.dataset.id === st.id);
@@ -341,7 +426,29 @@ const mk = (box, labels, prefix) => $(box).replaceChildren(...labels.map((l, i) 
 }));
 mk('m-letter', LETTERS, 'm-l');
 const field = (p, i) => $(`${p}${i}`);
+const axLabels = (k) => (Array.isArray(AX[k].labels) ? AX[k].labels : AX[k].labels[lang]);
+let makerTpl = 'birthday';
+/* the maker shows the fields of one template; birthday keeps its own month/day/letter fields */
+function buildMaker(t) {
+  makerTpl = t;
+  $('m-bday').hidden = t !== 'birthday';
+  if (t === 'birthday') { $('m-tpl').replaceChildren(); return; }
+  $('m-tpl').replaceChildren(...TPL[t].flatMap((k, r) => {
+    const head = document.createElement('span'); head.className = 'label';
+    head.textContent = AX[k].h ? AX[k].h[lang] : L.hLetter;
+    const small = document.createElement('small'); small.textContent = ` (${r ? L.mlast : L.mfirst})`; head.append(small);
+    const grid = document.createElement('div'); grid.className = 'grid5' + (axLabels(k).length > 6 ? ' two' : '');
+    axLabels(k).forEach((l, i) => {
+      const d = document.createElement('div'), lab = document.createElement('label'), inp = document.createElement('input');
+      lab.htmlFor = inp.id = `m-t${r}-${i}`; lab.textContent = l; inp.maxLength = 40; inp.autocomplete = 'off';
+      d.append(lab, inp); grid.append(d);
+    });
+    return [head, grid];
+  }));
+}
+const emptyMaker = (t) => (t === 'birthday' ? { t: '', m: clean([], 5), d: [], l: clean([], 5) } : { t: '', k: t, w: TPL[t].map((k) => clean([], axLabels(k).length)) });
 function readMaker() {
+  if (makerTpl !== 'birthday') return { t: $('m-topic').value, k: makerTpl, w: TPL[makerTpl].map((k, r) => axLabels(k).map((_, i) => $(`m-t${r}-${i}`).value)) };
   return {
     t: $('m-topic').value,
     m: MONTHS.map((_, i) => field('m-m', i).value),
@@ -350,7 +457,9 @@ function readMaker() {
   };
 }
 function fillMaker(o) {
+  buildMaker(o.k || 'birthday');
   $('m-topic').value = o.t || '';
+  if (o.k) { o.w.forEach((row, r) => row.forEach((w, i) => { const f = $(`m-t${r}-${i}`); if (f) f.value = w; })); return; }
   o.m.forEach((w, i) => { field('m-m', i).value = w; });
   o.l.forEach((w, i) => { field('m-l', i).value = w; });
   const d = [...o.d]; while (d.length && !d[d.length - 1]) d.pop();
@@ -361,15 +470,20 @@ function dayCount() {
   const n = $('m-day').value.split('\n').filter((w) => w.trim()).length;
   $('m-daycount').textContent = L.days(Math.min(n, 32), n > 32);
 }
-const applyMaker = () => { dayCount(); show(enc(readMaker()), { quiet: true }); };
+const applyMaker = () => { if (makerTpl === 'birthday') dayCount(); show(enc(readMaker()), { quiet: true }); };
 $('maker').addEventListener('input', applyMaker);
 $('m-from').addEventListener('click', () => {
-  fillMaker(set.custom ? set.raw : { t: set.topic, m: set.month, d: set.day, l: set.letter });
+  fillMaker(set.custom ? set.raw : set.w ? { t: set.topic, k: set.tpl, w: set.w } : { t: set.topic, m: set.month, d: set.day, l: set.letter });
   applyMaker();
 });
-$('m-clear').addEventListener('click', () => { fillMaker({ t: '', m: clean([], 5), d: [], l: clean([], 5) }); applyMaker(); $('m-topic').focus(); });
+$('m-clear').addEventListener('click', () => { fillMaker(emptyMaker(makerTpl)); applyMaker(); $('m-topic').focus(); });
 $('m-fill').addEventListener('click', () => {
-  const o = readMaker(), any = () => sets[Math.floor(Math.random() * sets.length)];
+  const pool = sets.filter((x) => tplOf(x) === makerTpl), o = readMaker(), any = () => pool[Math.floor(Math.random() * pool.length)];
+  if (o.k) {
+    o.w = o.w.map((row, r) => row.map((w, i) => w.trim() || any().w[r][i]));
+    if (!o.t.trim()) o.t = any().topic;
+    fillMaker(o); applyMaker(); return;
+  }
   o.m = o.m.map((w, i) => w.trim() || any().month[i]);
   o.l = o.l.map((w, i) => w.trim() || any().letter[i]);
   const d = clean(o.d, 32);
@@ -382,23 +496,33 @@ $('styles').replaceChildren(...STYLES.map((x) => { const b = document.createElem
 const styleName = (x) => L.styles[x.id] || x.name;
 $('styles').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) show(set.id, { style: b.dataset.id, seed: set.seed }); });
 function listTopics() {
-  const q = $('q').value.trim().toLowerCase();
-  const hits = sets.filter((s) => !q || s.topic.toLowerCase().includes(q));
+  const q = $('q').value.trim().toLowerCase(), t = tplOf(set), mine = sets.filter((s) => tplOf(s) === t);
+  shownTpl = t;
+  for (const b of $('tpls').children) b.setAttribute('aria-pressed', b.dataset.id === t);
+  const hits = mine.filter((s) => !q || s.topic.toLowerCase().includes(q));
   $('topics').replaceChildren(...hits.map((s) => {
     const b = document.createElement('button');
     b.type = 'button'; b.dataset.id = s.id; b.textContent = s.topic;
     b.setAttribute('aria-pressed', set && s.id === set.id);
     return b;
   }));
-  $('count').textContent = q ? L.topics(hits.length, sets.length) : L.topics(sets.length);
 }
+let shownTpl = null;
+function listTpls() {
+  $('tpls').replaceChildren(...TPL_ORDER.map((t) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.id = t; b.textContent = L.tpls[t]; return b; }));
+}
+$('tpls').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b || b.dataset.id === tplOf(set)) return;
+  const first = sets.find((s) => tplOf(s) === b.dataset.id); $('q').value = '';
+  if (first) show(first.id, { style: st.id });
+});
 
 $('topics').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) show(b.dataset.id); });
 $('q').addEventListener('input', listTopics);
 $('q').addEventListener('keydown', (e) => { if (e.key === 'Enter') { const b = $('topics').querySelector('button'); if (b) show(b.dataset.id); } });
 $('mix').addEventListener('click', () => show(set.id, { seed: newSeed() }));
 $('shuffle').addEventListener('click', () => {
-  const pool = sets.filter((s) => s.id !== set.id);
+  const pool = sets.filter((s) => s.id !== set.id && tplOf(s) === tplOf(set));
   show(pool[Math.floor(Math.random() * pool.length)].id);
   const b = $('topics').querySelector('[aria-pressed=true]'); if (b) b.scrollIntoView({ block: 'nearest' });
 });
@@ -449,6 +573,22 @@ $('copyimg').addEventListener('click', async () => {
   } catch (_) { status(L.imgNo); }
 });
 
+/* ---------------------------------------------------------------- phone opening */
+// on a small screen the card is shown alone for a moment; it then slides down (FLIP) while the controls come in above it
+const opening = matchMedia('(max-width: 860px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (opening) document.documentElement.classList.add('opening');
+let opened = !opening;
+function reveal() {
+  if (opened) return; opened = true;
+  window.scrollTo(0, 0);
+  const p = $('poster'), before = p.getBoundingClientRect().top;
+  document.documentElement.classList.remove('opening'); document.documentElement.classList.add('revealing');
+  const after = p.getBoundingClientRect().top;
+  p.animate([{ transform: `translateY(${before - after}px)` }, { transform: 'none' }], { duration: 750, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  setTimeout(() => document.documentElement.classList.remove('revealing'), 800);
+}
+if (opening) addEventListener('pointerdown', reveal, { once: true });
+
 /* ---------------------------------------------------------------- start */
 /* switch the interface and the word lists; a custom card stays, a ready-made one becomes that language's first topic */
 function setLang(l, { fromLink = false } = {}) {
@@ -462,15 +602,18 @@ function setLang(l, { fromLink = false } = {}) {
   mk('m-month', MONTHS, 'm-m'); dayCount();
   status('');
   return loadSets(lang).then((data) => {
-    sets = data; $('q').value = ''; listTopics();
+    sets = data; $('q').value = ''; listTpls(); shownTpl = null; if (set) listTopics();
     if (fromLink || !set) fromHash({ push: false });
     else show(set.custom ? enc(set.raw) : L.first, { style: st.id, quiet: true });
-    if (set.custom) { $('maker').open = true; fillMaker(set.raw); }
+    if (set.custom) { $('maker').open = true; fillMaker(set.raw); } else if (makerTpl !== 'birthday') { const o = readMaker(); fillMaker(o); }
   }).catch(() => status(L.loadNo));
 }
 $('lang').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && b.dataset.lang !== lang) setLang(b.dataset.lang); });
 
-setLang(langFromHash(), { fromLink: true }).then(() => Promise.all(STYLES.map(fontsReady)).then(draw));
+setLang(langFromHash(), { fromLink: true }).then(() => {
+  if (opening) setTimeout(reveal, 2200);
+  return Promise.all(STYLES.map(fontsReady)).then(draw);
+});
 }
 </script>
 </body>

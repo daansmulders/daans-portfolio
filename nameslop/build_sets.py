@@ -6,11 +6,17 @@ Run: python3 build_sets.py
 """
 import unicodedata, json, re, sys
 from pathlib import Path
+import more_templates
 
 S = lambda s: [w.strip() for w in s.split('|')]
 SETS = []
 def T(topic, month, day, letter):
     SETS.append({'topic': topic, 'month': S(month), 'day': S(day), 'letter': S(letter)})
+
+# other card templates: each row is one input, in the order the words make the name
+TEMPLATES = {'zodiac': (12, 5), 'shirt': (8, 10), 'snack': (8, 5), 'now': (6, 8), 'emoji': (12, 5)}
+def X(tpl, topic, *rows):
+    SETS.append({'topic': topic, 'tpl': tpl, 'w': [S(r) for r in rows]})
 
 T('name generator', 'The Ultimate|Your Official|Certified|Totally Real|Viral',
   'Name-o-matic|Namer|Naming Engine|Moniker Machine|Title Forge|Label Maker|Alias Oracle|Nickname Factory|Name Dispenser|Name Wizard|Name Machine|Christening Device|Baptizer|Name Cannon|Word Blender|Name Lab|Brand Engine|Moniker Mixer|Title Tumbler|Name Roulette|Name Slot Machine|Monikerator|Nameificator|Nameinator|Name Synthesizer|Name Printer|Name Vendor|Alias Factory|Handle Maker|Nomenclatron|Namesmith|Name Blaster',
@@ -24,6 +30,67 @@ T('reindeer name', 'Captain|Little|Big|Sir|Lady',
 T('Christmas jumper', 'Festive|Itchy|Ugly|Glittery|Knitted',
   'Pudding|Reindeer|Snowman|Penguin|Robin|Sprout|Gingerbread Man|Turkey|Polar Bear|Santa|Elf|Llama|Corgi|Dinosaur|Snowflake|Christmas Tree|Bauble|Candle|Cracker|Stocking|Owl|Cat|Moose|Sloth|Narwhal|Pizza|Unicorn|Hedgehog|Squirrel|Fox|Bear|Goose',
   'with Bells|That Lights Up|from Nan|with Pompoms|(Size XXL)')
+X('zodiac', 'tarot card',
+  'The Furious|The Snacking|The Two-Faced|The Crying|The Fabulous|The Organised|The Undecided|The Petty|The Runaway|The Overworked|The Weird|The Daydreaming',
+  'Pigeon|Spreadsheet|Croissant|Ex|Goose')
+X('zodiac', 'cosmic alter ego',
+  'Captain|Lord|Madame|Doctor|Baroness|Agent|Professor|DJ|Saint|Grand Duke|Comrade|Sister',
+  'Stardust|Moonpie|Nebula|von Comet|Meteorite')
+X('shirt', 'office villain',
+  'The Silent|The Passive-Aggressive|The Reply-All|The Microwave-Fish|The Calendar|The Keyboard-Smashing|The Stapler-Stealing|The Fridge-Note',
+  'Intern|Manager|Consultant|Overlord|Auditor|Coordinator|Ninja|Goblin|Strategist|Spreadsheet')
+X('shirt', 'festival persona',
+  'Glitter|Mud|Neon|Bucket-Hat|Wristband|Poncho|Tent|Sunburnt',
+  'Fairy|Gremlin|Prophet|Raver|Wizard|Philosopher|Legend|Disaster|Shaman|Toddler')
+X('snack', 'sandwich name',
+  'The Soggy|The Lonely|The Crunchy|The Sticky|The Midnight|The Suspicious|The Cheesy|The Overcaffeinated',
+  'Panic Bap|Regret Roll|Club Deluxe|Toastie|Triple-Decker')
+X('snack', 'fast-food mascot',
+  'Captain|Mister|Lil|Big|Uncle|Professor|Auntie|Sir',
+  'Nugget|Crispy|Dippy|Saucy|Wrapper')
+X('now', 'sleep paralysis demon',
+  'Midnight|Dawn|Brunch|Afternoon|Teatime|Late-Night',
+  'Gary|Brenda|Kevin|Susan|Derek|Linda|Steve|Trevor')
+X('now', 'current mood',
+  'Feral|Sleepy|Corporate|Snacky|Chaotic|Haunted',
+  'Gremlin|Potato|Raccoon|Pigeon|Goblin|Croissant|Swamp Thing|Possum')
+X('zodiac', 'medieval title',
+  'Sir|Lady|Duke|Bishop|Jester|Knight|Squire|Baron|Friar|Countess|Heretic|Peasant',
+  'of the Swamp|the Unwashed|of Lidl|the Damp|of Ikea')
+X('zodiac', 'coven name',
+  'Moonbeam|Hexley|Agatha|Thistle|Morwenna|Raven|Bramble|Esmeralda|Nightshade|Willow|Hazel|Grimelda',
+  'Cauldronbottom|Toadwhistle|of the Woods|Mossfoot|the Overdue')
+X('zodiac', 'wrestling persona',
+  'Macho|Ultimate|Iron|Hurricane|Stone Cold|Mega|Rowdy|Sergeant|Big Daddy|Dr.|Captain|King',
+  'Kevin|Destroyer|Meatball|Thunder|Tax Return')
+X('shirt', 'evil wizard',
+  'Blackcloak|Whitebeard|Greyhat|Bluestocking|Redeye|Greentooth|Goldtooth|Purplepants',
+  'the Unwise|of Tuesdays|the Damp|the Mildly Evil|of the Group Chat|the Unpaid|Who Forgot|the Overdue|of the Wifi|the Lactose-Intolerant')
+X('shirt', 'techno duo',
+  'Midnight|Ghost|Concrete|Ocean|Cherry|Moss|Banana|Velvet',
+  'Tuesday|Divorce|Pigeons|Lasagne|Department|Situation|Experience|Accountants|Wizards|& Sons')
+X('shirt', 'cowboy name',
+  'Black|White|Dusty|Blue|Red|Green|Yellow|Pink',
+  'Jack|Kid|Sheriff|Bandit|Bart|Revolver|Cactus|Tumbleweed|Horseshoe|Gary')
+X('snack', 'craft beer label',
+  'Sourdough|Orchard|Salty|Sugar Rush|Pasta|Butcher|Brie|Espresso',
+  'Flat Lager|Pale Ale|Sour|Stout|Triple IPA')
+X('snack', 'gremlin name',
+  'Crumb|Turnip|Crunch|Sugarpuff|Noodle|Gristle|Stinkcheese|Bean',
+  'the Exhausted|the Drowsy|the Feral|the Unhinged|the Unstoppable')
+X('snack', 'dragon name',
+  'Breadwing|Leaffang|Crispscale|Sweettooth|Noodleclaw|Meatbreath|Cheddarmaw|Beanburn',
+  'the Sleepy|the Smouldering|the Fiery|the Blazing|the Apocalyptic')
+X('now', 'horror film',
+  'Midnight|Dawn|Coffee Break|Lunch Break|Rush Hour|Bedtime',
+  'of Giggles|of Tears|of Love|of Thumbs|of Prayer|of Death|in Flames|of Smiles')
+X('now', 'Viking name',
+  'Bjorn|Sigrid|Olaf|Freya|Ragnar|Astrid',
+  'the Hysterical|the Sobbing|the Lover|the Agreeable|the Grateful|the Dead|the Burning|the Coping')
+X('now', 'drag queen name',
+  'Miss Midnight|Lady Dawn|Mimi Brunch|Anita Lunch|Happy Hour|Ivana Nightcap',
+  'Giggles|Sobsalot|LaLove|Thumbsup|Blessings|Deadly|Flames|Coping')
+for t in more_templates.EN: X(*t)
 T('agency name', 'The|Wandering|Microwaved|nighttime|Seamless',
   'vibe check|shrimp|backlog|oat milk|frictionless|goblin|parquet|hamster|paradox|lorem|cement|canopy|side quest|mulch|temple|pickle|bandwidth|dumpster|liminal|spaghetti|sentinel|wiggle|chrome|meatball|serendipity|silo|goose|nighttime|kaleidoscope|ripple|afterparty|sunburn',
   'collective|studio|agency|shrimp|assembly')
@@ -317,6 +384,7 @@ SPICE = {
   'nail polish colour': {'ballet': 'unpaid invoice', 'plum': 'bruise', 'ocean': 'swamp', 'blush': 'ketchup', 'petal': 'raccoon', 'pearl': 'kombucha'},
 }
 for s in SETS:
+    if 'tpl' in s: continue
     swap = SPICE.get(s['topic'], {})
     for k in swap: assert k in s['day'], (s['topic'], k)
     s['day'] = [swap.get(w, w) for w in s['day']]
@@ -340,6 +408,67 @@ T('rendiernaam', 'Kapitein|Kleine|Grote|Meneer|Mevrouw',
 T('kersttrui', 'Feestelijke|Kriebelende|Lelijke|Glitter|Gebreide',
   'pudding|rendier|sneeuwpop|pinguïn|roodborstje|spruitje|peperkoekmannetje|kalkoen|ijsbeer|kerstman|elf|lama|corgi|dinosaurus|sneeuwvlok|kerstboom|kerstbal|kaars|kerststol|kerstsok|uil|kat|eland|luiaard|narwal|pizza|eenhoorn|egel|eekhoorn|vos|beer|gans',
   'met Belletjes|Die Oplicht|van Oma|met Pompons|(maat XXL)')
+X('zodiac', 'tarotkaart',
+  'De Woedende|De Snaaiende|De Tweeslachtige|De Huilende|De Fabelachtige|De Opgeruimde|De Twijfelende|De Kleinzielige|De Weglopende|De Overwerkte|De Rare|De Dagdromende',
+  'Duif|Spreadsheet|Croissant|Ex|Gans')
+X('zodiac', 'kosmisch alter ego',
+  'Kapitein|Heer|Madame|Dokter|Barones|Agent|Professor|DJ|Sint|Groothertog|Kameraad|Zuster',
+  'Sterrenstof|Maankoek|Nevel|van Komeet|Meteoriet')
+X('shirt', 'kantoorschurk',
+  'Stille|Passief-agressieve|Allen-beantwoorden|Magnetronvis|Agendablokker|Toetsenbordrammer|Nietmachinedief|Koelkastbriefjes',
+  'Stagiair|Manager|Consultant|Opperheer|Auditor|Coördinator|Ninja|Gremlin|Strateeg|Spreadsheet')
+X('shirt', 'festivalpersonage',
+  'Glitter|Modder|Neon|Vissershoedje|Polsbandje|Poncho|Tent|Verbrande',
+  'Fee|Gremlin|Profeet|Raver|Tovenaar|Filosoof|Legende|Ramp|Sjamaan|Peuter')
+X('snack', 'broodjesnaam',
+  'Het Natte|Het Eenzame|Het Krokante|Het Plakkerige|Het Nachtelijke|Het Verdachte|Het Kazige|Het Overspannen',
+  'Paniekbroodje|Spijtbol|Club Deluxe|Tosti|Driedekker')
+X('snack', 'snackbarmascotte',
+  'Kapitein|Meneer|Kleine|Grote|Ome|Professor|Tante|Sir',
+  'Nugget|Hotdog|Gehaktbal|Mayo|Frietje')
+X('now', 'slaapparalysedemon',
+  'Middernacht|Dageraad|Brunch|Middagdip|Happy Hour|Nachtbus',
+  'Gary|Brenda|Kevin|Doris|Steve|Linda|Dave|Karen')
+X('now', 'huidige mood',
+  'Verwilderde|Slaperige|Zakelijke|Snaaiende|Chaotische|Spookachtige',
+  'Gremlin|Aardappel|Wasbeer|Duif|Kabouter|Croissant|Moerasmonster|Buidelrat')
+X('zodiac', 'middeleeuwse titel',
+  'Heer|Jonkvrouw|Hertog|Bisschop|Nar|Ridder|Schildknaap|Baron|Monnik|Gravin|Ketter|Boer',
+  'van het Moeras|de Ongewassene|van de Lidl|de Klamme|van de Ikea')
+X('zodiac', 'heksentitel',
+  'Maanstraal|Hexje|Agaath|Distel|Morwenna|Raaf|Braam|Esmeralda|Nachtschade|Wilg|Hazel|Grimelda',
+  'Ketelbodem|Paddenfluit|uit het Bos|Mosvoet|de Te Late')
+X('zodiac', 'worstelpersonage',
+  'Macho|Ultieme|IJzeren|Orkaan|Keiharde|Mega|Ruige|Sergeant|Grote|Dokter|Kapitein|Koning',
+  'Kevin|Sloper|Gehaktbal|Donder|Belastingaangifte')
+X('shirt', 'kwaadaardige tovenaar',
+  'Zwartmantel|Witbaard|Grijsmuts|Blauwkous|Roodoog|Groentand|Goudtand|Paarsbroek',
+  'de Onwijze|van Dinsdag|de Klamme|de Beetje Kwade|van de Groepsapp|de Onbetaalde|die Het Vergat|de Te Late|van de Wifi|de Lactose-intolerante')
+X('shirt', 'technoduo',
+  'Nacht|Spook|Beton|Oceaan|Kers|Mos|Banaan|Fluweel',
+  'Dinsdag|Scheiding|Duiven|Lasagne|Afdeling|Situatie|Ervaring|Boekhouders|Tovenaars|& Zonen')
+X('shirt', 'cowboynaam',
+  'Zwarte|Witte|Stoffige|Blauwe|Rode|Groene|Gele|Roze',
+  'Jack|Kid|Sheriff|Bandiet|Bart|Revolver|Cactus|Stofwolk|Hoefijzer|Gary')
+X('snack', 'bieretiket',
+  'Zuurdesem|Boomgaard|Zoute|Suikerspin|Pasta|Slagers|Brie|Espresso',
+  'Lauw Pils|Blond|Zuur|Stout|Quadrupel')
+X('snack', 'kabouternaam',
+  'Kruim|Knol|Kraak|Snoep|Noedel|Kluif|Stinkkaas|Boon',
+  'de Uitgeputte|de Slaperige|de Wilde|de Losgeslagene|de Onstuitbare')
+X('snack', 'snackdraak',
+  'Broodvleugel|Bladklauw|Chipsschub|Zoettand|Noedelklauw|Vleesadem|Kaasmuil|Bonenbrand',
+  'de Suffe|de Smeulende|de Vurige|de Laaiende|de Apocalyptische')
+X('now', 'horrorfilm',
+  'Middernacht|Ochtendgloren|Koffiepauze|Lunchpauze|Spitsuur|Bedtijd',
+  'van het Gegiechel|der Tranen|van de Liefde|van de Duim|van het Gebed|des Doods|in Vlammen|van de Grijns')
+X('now', 'vikingnaam',
+  'Bjorn|Sigrid|Olaf|Freya|Ragnar|Astrid',
+  'de Hysterische|de Snikkende|de Minnaar|de Instemmende|de Dankbare|de Dode|de Brandende|de Copende')
+X('now', 'dragpersonage',
+  'Miss Middernacht|Lady Dageraad|Mimi Brunch|Anita Lunch|Happy Hour|Ivana Slaapmuts',
+  'Giechels|Snikkelaar|LaLiefde|Duimpje|Zegening|Doodgewoon|Vlammetjes|Coping')
+for t in more_templates.NL: X(*t)
 
 T('kattennaam', 'Meneer|Kleine|Dikke|Mevrouw|Professor',
   'kroket|frikandel|stroopwafel|poffertje|bitterbal|hagelslag|pindakaas|drop|kaasje|tompouce|oliebol|spruitje|knakworst|beschuit|muisje|appelflap|boterham|speculaas|pannenkoek|vla|kibbeling|patatje|sateetje|rookworst|eierkoek|zuurkool|hutspot|gevulde koek|krentenbol|mayo|komkommer|ontbijtkoek',
@@ -628,18 +757,22 @@ def slug(t): return re.sub(r'[^a-z0-9]+', '-', unicodedata.normalize('NFKD', t).
 def build(sets, name):
     bad, seen = [], set()
     for s in sets:
-        n = (len(s['month']), len(s['day']), len(s['letter']))
-        if n != (5, 32, 5): bad.append(f"{s['topic']}: {n}")
-        dupes = {w for w in s['day'] if s['day'].count(w) > 1}
-        if dupes: bad.append(f"{s['topic']}: repeated day words {sorted(dupes)}")
-        if any(not w for w in s['month'] + s['day'] + s['letter']): bad.append(f"{s['topic']}: empty word")
+        rows = s['w'] if 'tpl' in s else [s['month'], s['day'], s['letter']]
+        want = TEMPLATES[s['tpl']] if 'tpl' in s else (5, 32, 5)
+        n = tuple(len(r) for r in rows)
+        if n != want: bad.append(f"{s['topic']}: {n}, want {want}")
+        for r in rows:
+            dupes = {w for w in r if r.count(w) > 1}
+            if dupes: bad.append(f"{s['topic']}: repeated words {sorted(dupes)}")
+        if any(not w for r in rows for w in r): bad.append(f"{s['topic']}: empty word")
         s['id'] = slug(s['topic'])
         if s['id'] in seen: bad.append(f"duplicate topic {s['id']}")
         seen.add(s['id'])
     if bad:
         print(name + ':\n' + '\n'.join(bad)); sys.exit(1)
     out = Path(__file__).with_name(name)
-    out.write_text(json.dumps([{k: s[k] for k in ('id', 'topic', 'month', 'day', 'letter')} for s in sets], ensure_ascii=False, separators=(',', ':')))
+    keys = lambda s: ('id', 'topic', 'tpl', 'w') if 'tpl' in s else ('id', 'topic', 'month', 'day', 'letter')
+    out.write_text(json.dumps([{k: s[k] for k in keys(s)} for s in sets], ensure_ascii=False, separators=(',', ':')))
     print(f'{len(sets)} topics -> {out.name} ({out.stat().st_size // 1024} KB)')
 
 build(SETS_EN, 'sets.json')
