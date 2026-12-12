@@ -111,8 +111,6 @@ details#maker[open]{padding-bottom:16px}
 /* phones: the finished card shows first, then slides down as the controls come in */
 .opening main>section:first-child{display:none}
 .opening .poster{margin-top:max(8px,calc((100svh - 56px - min(100vw - 40px,1240px) * 1.206) / 2))}
-.revealing main>section:first-child{animation:panel-in .7s cubic-bezier(.2,.8,.2,1) both}
-@keyframes panel-in{from{opacity:0;transform:translateY(-24px)}}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}.poster{position:relative}}
 @media(prefers-reduced-motion:no-preference){.poster{transition:transform .12s,box-shadow .12s}.poster.flip{transform:translate(4px,4px);box-shadow:10px 10px 0 var(--hard)}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass,main>section:first-child,details#maker{background:var(--glass-strong)}}
@@ -574,7 +572,8 @@ $('copyimg').addEventListener('click', async () => {
 });
 
 /* ---------------------------------------------------------------- phone opening */
-// on a small screen the card is shown alone for a moment; it then slides down (FLIP) while the controls come in above it
+// on a small screen the card is shown alone for a moment; then the controls slide in from above and push it down,
+// both moving together as one block (FLIP: measure, show the panel, animate from the old place to the new one)
 const opening = matchMedia('(max-width: 860px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (opening) document.documentElement.classList.add('opening');
 let opened = !opening;
@@ -582,10 +581,11 @@ function reveal() {
   if (opened) return; opened = true;
   window.scrollTo(0, 0);
   const p = $('poster'), before = p.getBoundingClientRect().top;
-  document.documentElement.classList.remove('opening'); document.documentElement.classList.add('revealing');
-  const after = p.getBoundingClientRect().top;
-  p.animate([{ transform: `translateY(${before - after}px)` }, { transform: 'none' }], { duration: 750, easing: 'cubic-bezier(.2,.8,.2,1)' });
-  setTimeout(() => document.documentElement.classList.remove('revealing'), 800);
+  document.documentElement.classList.remove('opening');
+  const after = p.getBoundingClientRect().top, from = { transform: `translateY(${before - after}px)` }, to = { transform: 'none' };
+  const timing = { duration: 1100, easing: 'cubic-bezier(.65,0,.25,1)', fill: 'backwards' };
+  p.animate([from, to], timing);
+  document.querySelector('main > section').animate([from, to], timing);
 }
 if (opening) addEventListener('pointerdown', reveal, { once: true });
 
